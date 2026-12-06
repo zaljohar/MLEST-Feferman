@@ -1,0 +1,8 @@
+import MLEST.Feferman.Operational.FirstOrderAdequacy
+
+#print axioms MLEST.Feferman.Operational.AlgebraicTranslation.lowerTerm_correct
+#print axioms MLEST.Feferman.Operational.AlgebraicTranslation.lowerFormula_correct
+#print axioms MLEST.Feferman.Operational.AlgebraicTranslation.firstOrderCompile_correct
+#print axioms MLEST.Feferman.Operational.AlgebraicTranslation.represented_function_value
+#print axioms MLEST.Feferman.Operational.AlgebraicTranslation.representedStructure_reads
+#print axioms MLEST.Feferman.Operational.AlgebraicTranslation.standard_sentence_correct

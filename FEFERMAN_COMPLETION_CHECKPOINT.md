@@ -1,0 +1,26 @@
+# Feferman continuation checkpoint — SOURCE ONLY, NOT VERIFIED
+
+## What is new
+
+This is a continuation of `MLEST_Feferman_Integrated_UNVERIFIED.zip`, preserving the original uploaded MRPPT archive byte for byte. The additional modules are:
+
+- `DefinableReservoir.lean`: syntactic substitution for fixed top-level containers; closure of a definable reservoir under this operation and under selectors when an auxiliary strict order provides minima of definable sets.
+- `OrderedEnlargement.lean`: extend the original marked ultrapower/elementary-hull argument by one positive symbol, including freshness for definitions mentioning that symbol.
+- `OrderedAdvance.lean`: construct the needed reservoir without assuming its existence. Temporarily place a pullback of the usual natural order at the next level, preserve the definable-minimum schema and order separation in the enlargement, and overwrite that symbol by the existing matching procedure. Do not assume the ultrapower order is externally well founded. Only lower-language protected formulas enter the uniformity condition.
+- `ExtendedSchemas.lean`: finite first-order formulas for FCC and RC, with closed parameter schemas and elementary-copy transfer.
+- `ModelAssembly.lean`: simultaneous ultraproduct of strengthened stages; the five named arithmetic witnesses, original low laws, FCC and RC are preserved in the same product. The intermediate endpoint `unlimited_of_twoLevelChoice` takes the explicit low-stage premise.
+- `SecondChoice.lean`: reflection of a selector from the full reference reservoir into the actual elementary hull; first-order transfer through the stage diagram; transport of exact graph pair labels and the selector through the shift. The intended unconditional theorem `unlimited_model_exists` uses that proof and the preceding assembly, not an assumed strengthened model.
+- `MediatorLaws.lean`: concrete unit factorization, generation of all cocone legs from the unit, mediator naturality, and comparison equations.
+- `RepresentedKan.lean`: concrete exact codes of mediators; uniqueness against arbitrary finite-grade represented natural candidates satisfying the unit equation; represented comparison of such candidates at common higher grades.
+- `Progress.lean`: a proposed unconditional common-model checkpoint including the original MRPPT, internal category/functor-category endpoints, and the represented Kan factorization at a fixed grade over the original second-level input category records.
+
+The temporary-order method is an implementation decision not prescribed by the user. It uses the same marked ultrapower method as the verified core; it does not add an order, a saturation axiom, or an extra Choice axiom to the final object language. The actual additional object-language schemes are still FCC and RC. The use of classical choice in the metatheory is explicit.
+
+## Remaining obligations (do not claim completed)
+
+1. **Kernel checks:** no new Lean module has been elaborated or checked. The pinned Lean/Lake toolchain and Mathlib build are unavailable in the current environment. The new declarations are intended proof scripts, not kernel certificates. Errors in syntax, elaboration, tactics, or semantic statements may still remain. In particular, check the guarded selector realization lemma, the finite schema reification, preservation of definable minima, and actual instance inference in the common-model assembly.
+2. **Full representation bridge:** the new concrete theorem establishes the intended stagewise factorization, unit/naturality equations and eventual agreement of factorizations of a GIVEN represented alpha. The full direct-limit correspondence still needs the converse (compose any represented beta with the unit and represent the resulting alpha at a common grade), all transition maps on arbitrary represented transformation codes, their independence of codes, and the full natural bijection at the membership-code layer. The existing abstract decoded theorem does not prove these interfaces by itself. Structural category and functor-category constructions at arbitrary finite grades, arbitrary-grade input categories, represented right Kan duality, and the complete represented Freyd solution-family/adjunction proof are not closed by this checkpoint. Yoneda for the existing represented presheaves is in the inherited MRPPT development.
+3. **Final endpoint:** the new endpoint deliberately has the name `strengthened_model_with_represented_kan_at_two`; it is NOT the full consolidated unlimited-category theorem. A complete Feferman endpoint must contain all agreed requirements on the same model, not merely the stagewise property above. No verification is claimed for the strengthened theory's relative consistency.
+4. **Independent verification:** fresh kernel build, all axiom inventory checks, five locks, independent Comparator fixtures for the new endpoints, and seven semantic audits are outstanding. Original historical logs do not certify any new modules. The available script stops with exit code 2 when Lake is missing.
+
+This work does not attempt ordinary ungraded Kan uniformization, saturation, ETCS, or pseudo-topos-of-all-pseudo-topoi. The agreed mathematical target remains the membership-raised reformulation of Feferman, not the conjunction ruled out by Ernst.
