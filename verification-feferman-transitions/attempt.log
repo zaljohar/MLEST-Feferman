@@ -1,0 +1,7 @@
+MLEST/Feferman/Operational/TransitionClosure.lean: OK
+AuditFefermanTransitions.lean: OK
+scripts/check-feferman-transitions.sh: OK
+FEFERMAN_TRANSITION_CHECKPOINT.md: OK
+BLOCKED: pinned Lean/Lake missing
+
+exit_code=2

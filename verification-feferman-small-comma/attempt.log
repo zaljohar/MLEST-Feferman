@@ -1,0 +1,7 @@
+MLEST/Feferman/Operational/CommaSmallness.lean: OK
+MLEST/Feferman/Operational/SmallCommaKan.lean: OK
+AuditFefermanSmallComma.lean: OK
+scripts/check-feferman-small-comma.sh: OK
+FEFERMAN_SMALL_COMMA_CHECKPOINT.md: OK
+BLOCKED: pinned Lean/Lake missing
+exit_code=2

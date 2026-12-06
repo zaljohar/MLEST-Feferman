@@ -1,0 +1,9 @@
+'MLEST.Feferman.ZFCReference.theory_fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.ZFCReference.separation_fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.ZFCReference.replacement_fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.finite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.consistent_iff_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.finite_fragment_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.unlimited_reference_consistent_via_finite_stages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

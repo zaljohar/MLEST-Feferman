@@ -1,0 +1,10 @@
+MLEST/Feferman/Operational/RelationalStructures.lean: OK
+MLEST/Feferman/Operational/RelationalCategory.lean: OK
+MLEST/Feferman/Operational/FullSubcategory.lean: OK
+MLEST/Feferman/Operational/FunctionalSymbols.lean: OK
+MLEST/Feferman/Operational/StructureCheckpoint.lean: OK
+AuditFefermanStructures.lean: OK
+scripts/check-feferman-structures.sh: OK
+FEFERMAN_STRUCTURE_CHECKPOINT.md: OK
+BLOCKED: pinned Lean/Lake missing
+exit=2
