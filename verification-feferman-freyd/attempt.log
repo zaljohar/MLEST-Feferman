@@ -1,0 +1,9 @@
+MLEST/Feferman/Operational/FreydExistence.lean: OK
+MLEST/Feferman/Operational/FreydAdjoint.lean: OK
+MLEST/Feferman/Operational/FreydSmallness.lean: OK
+MLEST/Feferman/Operational/FreydCheckpoint.lean: OK
+AuditFefermanFreyd.lean: OK
+scripts/check-feferman-freyd.sh: OK
+FEFERMAN_FREYD_CHECKPOINT.md: OK
+BLOCKED: pinned Lean/Lake missing
+exit_code=2

@@ -1,0 +1,4 @@
+MLEST/Feferman/Operational/CommaDiagram.lean: OK
+MLEST/Feferman/Operational/CommaCocomplete.lean: OK
+AuditFefermanDiagramBridge.lean: OK
+scripts/check-feferman-diagram-bridge.sh: OK

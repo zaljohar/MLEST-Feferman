@@ -1,0 +1,7 @@
+{
+  "challenge_module": "FefermanSemanticReference",
+  "solution_module": "MLEST.Feferman.Operational.RemainingObligations",
+  "theorem_names": ["MLEST.Feferman.Operational.feferman_semantic_candidate_and_consistency"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

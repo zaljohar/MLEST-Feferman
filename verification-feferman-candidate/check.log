@@ -1,0 +1,19 @@
+MLEST/Feferman/Operational/RelationalStructures.lean: OK
+MLEST/Feferman/Operational/RelationalCategory.lean: OK
+MLEST/Feferman/Operational/FullSubcategory.lean: OK
+MLEST/Feferman/Operational/FunctionalSymbols.lean: OK
+MLEST/Feferman/Operational/StructureCheckpoint.lean: OK
+AuditFefermanStructures.lean: OK
+scripts/check-feferman-structures.sh: OK
+FEFERMAN_STRUCTURE_CHECKPOINT.md: OK
+MLEST/Feferman/Operational/AlgebraicSignature.lean: OK
+MLEST/Feferman/Operational/SmallLimitInterface.lean: OK
+MLEST/Feferman/Operational/FiniteSignatures.lean: OK
+MLEST/Feferman/Operational/SetOperationsEndpoint.lean: OK
+MLEST/Feferman/Operational/FefermanCandidate.lean: OK
+AuditFefermanCandidate.lean: OK
+scripts/check-feferman-candidate.sh: OK
+FEFERMAN_CANDIDATE_CHECKPOINT.md: OK
+BLOCKED: pinned Lean/Lake missing
+
+exit code: 2

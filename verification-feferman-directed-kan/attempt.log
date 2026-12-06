@@ -1,0 +1,6 @@
+MLEST/Feferman/Operational/DirectedKan.lean: OK
+MLEST/Feferman/Operational/TailKanEndpoint.lean: OK
+AuditFefermanDirectedKan.lean: OK
+scripts/check-feferman-directed-kan.sh: OK
+BLOCKED: pinned Lean/Lake missing
+exit=2

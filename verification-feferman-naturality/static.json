@@ -1,0 +1,26 @@
+{
+  "directed_checkpoint": {
+    "count": 589,
+    "byte_differences": []
+  },
+  "original_verified": {
+    "count": 522,
+    "byte_differences": []
+  },
+  "hour01": {
+    "count": 578,
+    "missing_bytes_in_merge": []
+  },
+  "new_lean_lines_excluding_merged_hour01": 1085,
+  "merged_hour01_lines": 118,
+  "static_marker_matches": {
+    "MLEST/Feferman/Operational/RightKan.lean": [],
+    "MLEST/Feferman/Operational/RaisedFunctorCategory.lean": [],
+    "MLEST/Feferman/Operational/NaturalReadouts.lean": [],
+    "MLEST/Feferman/Operational/KanNaturality.lean": [],
+    "MLEST/Feferman/Operational/KanNaturalityLimit.lean": [],
+    "MLEST/Feferman/Operational/NaturalityLaws.lean": [],
+    "MLEST/Feferman/Operational/TailRightKan.lean": [],
+    "MLEST/Feferman/Operational/NaturalityCheckpoint.lean": []
+  }
+}

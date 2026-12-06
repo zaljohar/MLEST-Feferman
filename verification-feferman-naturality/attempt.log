@@ -1,0 +1,12 @@
+MLEST/Feferman/Operational/RightKan.lean: OK
+MLEST/Feferman/Operational/RaisedFunctorCategory.lean: OK
+MLEST/Feferman/Operational/NaturalReadouts.lean: OK
+MLEST/Feferman/Operational/KanNaturality.lean: OK
+MLEST/Feferman/Operational/KanNaturalityLimit.lean: OK
+MLEST/Feferman/Operational/NaturalityLaws.lean: OK
+MLEST/Feferman/Operational/TailRightKan.lean: OK
+MLEST/Feferman/Operational/NaturalityCheckpoint.lean: OK
+AuditFefermanNaturality.lean: OK
+scripts/check-feferman-naturality.sh: OK
+BLOCKED: pinned Lean/Lake missing
+exit=2

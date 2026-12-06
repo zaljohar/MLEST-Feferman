@@ -1,0 +1,4 @@
+con-leche: 2 inductive blocks modelled in-process: MLEST.Feferman.Operational.AlgebraicTranslation.AlgTerm, Lean.Syntax (44 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 15671 declarations (--verified)
+
+exit=0

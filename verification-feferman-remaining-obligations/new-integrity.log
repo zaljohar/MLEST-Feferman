@@ -1,0 +1,11 @@
+MLEST/Feferman/Operational/AlgebraicFormulaTranslation.lean: OK
+MLEST/Feferman/Operational/OrdinaryAlgebraicSyntax.lean: OK
+MLEST/Feferman/Operational/AlgebraicValueSemantics.lean: OK
+MLEST/Feferman/Operational/GeneralLimitInterface.lean: OK
+MLEST/Feferman/Operational/DiscreteLimitBridge.lean: OK
+MLEST/Feferman/Operational/ParallelLimitBridge.lean: OK
+MLEST/Feferman/Operational/AlgebraicClosedFormulas.lean: OK
+MLEST/Feferman/Operational/RemainingObligations.lean: OK
+AuditFefermanRemainingObligations.lean: OK
+FEFERMAN_REMAINING_OBLIGATIONS.md: OK
+scripts/check-feferman-remaining-obligations.sh: OK

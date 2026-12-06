@@ -1,0 +1,42 @@
+1 Syntax and language fidelity
+'MLEST.Feferman.Operational.AlgebraicTranslation.closed_sentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.term_total_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.relation_realize_iff_exact_tuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+2 Definitions and theorem-statement fidelity
+'MLEST.Feferman.Operational.comma_category' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.diagram_colimit_to_comma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.comma_colimit_to_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.general_small_limits_to_freyd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.has_raised_set_operations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.has_represented_yoneda' depends on axioms: [propext, Quot.sound]
+'MLEST.Feferman.Operational.kan_pre_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.kan_post_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+3 Axiom and schema fidelity
+'MLEST.Feferman.strength_schema_fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.unlimited_reference_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+4 Simultaneous model construction
+'MLEST.Feferman.two_level_exists_with_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.advance_strengthened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.strengthened_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+5 Induction and arithmetic interpretations
+'MLEST.Reference.FinalExpanded.expanded_reference_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.MRPPT.complete_mrppt_of_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.unlimited_of_twoLevelChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.frame_choice2' depends on axioms: [propext, Classical.choice, Quot.sound]
+6 Dependency and assumption audit
+'MLEST.Feferman.Operational.has_size_based_left_kan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.small_diagram_right_colimit_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.general_continuity_to_equalizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.general_continuity_to_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+7 Soundness and final endpoint correspondence
+'MLEST.Feferman.Operational.diagonal_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.unlimited_reference_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.feferman_semantic_candidate_and_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

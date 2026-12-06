@@ -1,0 +1,15 @@
+'MLEST.Feferman.Operational.comma_category' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.comma_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.flatten_comma_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.unflatten_comma_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.flatten_diagram_cocone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.unflatten_diagram_cocone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.comma_factor_iff' depends on axioms: [propext]
+'MLEST.Feferman.Operational.diagram_colimit_to_comma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.comma_colimit_to_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.small_diagram_to_small_comma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.small_diagram_colimit_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.small_diagram_right_colimit_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.feferman_diagram_candidate_model_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

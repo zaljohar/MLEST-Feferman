@@ -1,0 +1,129 @@
+'MLEST.Feferman.Operational.AlgebraicTranslation.before_mono' depends on axioms: [propext, Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.eval_fresh' depends on axioms: [propext, Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.pairAt_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.pairAt_correct' depends on axioms: [propext, Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.graphAt_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.graphAt_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.argsAt_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.argsAt_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.relAt_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.relAt_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.opAt_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.opAt_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.compile_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.env_update_before' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.env_update_eval' depends on axioms: [propext, Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.compile_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.objectFormula_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.objectFormula_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.graph_formula_models' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.termAt_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.nestedArgsAt_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.termAt_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.nestedArgsAt_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.ordinaryCompile_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.ordinaryCompile_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.ordinaryObjectFormula_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.ordinaryObjectFormula_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.ordinary_formula_models' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.finite_tuple_functional' depends on axioms: [propext, Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.finite_tuple_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.table_tuple_typed' does not depend on any axioms
+'MLEST.Feferman.Operational.AlgebraicTranslation.term_total_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.args_values_list' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.between_endpoints' does not depend on any axioms
+'MLEST.Feferman.Operational.between_functional' does not depend on any axioms
+'MLEST.Feferman.Operational.discrete_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.discrete_family_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.family_to_discrete_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.discrete_to_family_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.discrete_factor_iff' depends on axioms: [propext]
+'MLEST.Feferman.Operational.discrete_cone_pairs' does not depend on any axioms
+'MLEST.Feferman.Operational.genuine_limit_to_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.product_to_genuine_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.general_limits_to_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.image_family_to_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.general_continuity_to_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.parallel_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.reservoir_subset_small' depends on axioms: [propext, Quot.sound]
+'MLEST.Feferman.Operational.parallel_cone_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.equalizing_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.parallel_factor_second' does not depend on any axioms
+'MLEST.Feferman.Operational.general_limits_to_equalizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.equalizer_to_genuine_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.image_equalizing_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.general_continuity_to_equalizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.general_small_limits_to_freyd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.term_value_congr' depends on axioms: [propext]
+'MLEST.Feferman.Operational.AlgebraicTranslation.args_value_congr' depends on axioms: [propext]
+'MLEST.Feferman.Operational.AlgebraicTranslation.formula_free_update' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.formula_value_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.closed_sentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.closed_algebraic_models' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.has_genuine_small_freyd_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.has_closed_algebraic_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.has_ordinary_algebraic_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.Operational.feferman_semantic_candidate_model_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.feferman_semantic_candidate_and_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

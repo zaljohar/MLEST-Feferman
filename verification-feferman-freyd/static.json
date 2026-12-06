@@ -1,0 +1,18 @@
+{
+  "previous_checkpoint_files": 609,
+  "previous_checkpoint_differences": [],
+  "original_verified_files": 522,
+  "original_verified_differences": [],
+  "new_lean_modules": 4,
+  "new_lean_lines": 669,
+  "admitted_proof_marker_scan": {
+    "MLEST/Feferman/Operational/FreydAdjoint.lean": [],
+    "MLEST/Feferman/Operational/FreydCheckpoint.lean": [],
+    "MLEST/Feferman/Operational/FreydExistence.lean": [],
+    "MLEST/Feferman/Operational/FreydSmallness.lean": []
+  },
+  "build_exit_code": 2,
+  "kernel_verified": false,
+  "five_locks": "not performed",
+  "seven_semantic_audits": "not performed"
+}

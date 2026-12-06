@@ -1,0 +1,16 @@
+'MLEST.Feferman.Operational.AlgebraicTranslation.lowerTerm_correct' depends on axioms: [propext, Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.lowerFormula_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.firstOrderCompile_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.represented_function_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.representedStructure_reads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Feferman.Operational.AlgebraicTranslation.standard_sentence_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

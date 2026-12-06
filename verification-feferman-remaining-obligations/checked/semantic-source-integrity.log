@@ -1,0 +1,7 @@
+AuditFefermanSemanticGroups.lean: OK
+FEFERMAN_ZFC_JUSTIFICATION.md: OK
+MLEST/Feferman/Operational/AlgebraicRelationSemantics.lean: OK
+scripts/check-feferman-semantic-comparator.sh: OK
+verification-feferman-remaining-obligations/comparator/FefermanSemanticReference.lean: OK
+verification-feferman-remaining-obligations/comparator/bwrap-existing-mounts.sh: OK
+verification-feferman-remaining-obligations/comparator/config.json: OK

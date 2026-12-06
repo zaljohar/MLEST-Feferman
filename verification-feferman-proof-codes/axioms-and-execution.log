@@ -1,0 +1,21 @@
+'MLEST.Reference.FinalExpanded.Logic.readFormula_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.quantifyOne_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.check_iff_derivable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.numericProof_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.zfc_consistency_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.unlimited_consistency_numeric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.zfc_consistent_iff_no_checked_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.unlimited_consistent_iff_no_checked_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.unlimited_no_checked_contradiction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+true
+false
+false
