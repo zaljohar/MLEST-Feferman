@@ -1,0 +1,13 @@
+'MLEST.Feferman.BitFrames.decode_encode' depends on axioms: [propext, Quot.sound]
+'MLEST.Feferman.BitFrames.encode_length' depends on axioms: [propext, Quot.sound]
+'MLEST.Feferman.BitFrames.primEncode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.BitFrames.primDecode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.proofNode_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.readProofNode_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.readFormula_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.FinalExpanded.Logic.readProofNode_node' depends on axioms: [propext, Quot.sound]
+'MLEST.Reference.EffectiveClosure.verifyZfc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.EffectiveClosure.verifyMlest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.EffectiveClosure.effective_fragment_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+some 461
+some true

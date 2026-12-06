@@ -1,0 +1,40 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+1 frozen base
+'MLEST.Reference.FinalExpanded.expanded_reference_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.MRPPT.complete_mrppt_of_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2 syntax and coding
+'MLEST.MRPPT.quad_read' depends on axioms: [propext]
+'MLEST.MRPPT.comprehend_unique' does not depend on any axioms
+3 category and carrier
+'MLEST.MRPPT.presheafCategory' depends on axioms: [propext, Quot.sound]
+'MLEST.MRPPT.languageCategory' depends on axioms: [propext, Quot.sound]
+4 finite levels
+'MLEST.MRPPT.dependent_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.MRPPT.stage_rep_mixed' depends on axioms: [propext, Quot.sound]
+5 graded universality
+'MLEST.MRPPT.exp_quotient_hom_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.MRPPT.power_quotient_subobject_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.MRPPT.truth_classifier_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.MRPPT.dep_quotient_slice_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.MRPPT.dependent_common_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.MRPPT.dep_quotient_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+6 exactness and logic
+'MLEST.MRPPT.language_coproduct_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.MRPPT.language_quotient_universal' depends on axioms: [propext, Quot.sound]
+'MLEST.MRPPT.language_surjection_coequalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.MRPPT.impPred_adjunction' does not depend on any axioms
+'MLEST.MRPPT.existsPred_beckChevalley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.MRPPT.forallPred_beckChevalley' depends on axioms: [propext, Classical.choice, Quot.sound]
+7 full model endpoint
+'MLEST.MRPPT.expanded_model_with_complete_mrppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.MRPPT.completion_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven local semantic audit groups checked.

@@ -1,0 +1,15 @@
+[anonymous]:thmDecl MLEST.Reference.GroundArrayData.assign_tag_view: lean4lean took 2452
+[anonymous]:thmDecl MLEST.MRPPT.classify_rep: lean4lean took 1247
+[anonymous]:thmDecl MLEST.MRPPT.stage_rep_mixed: lean4lean took 2878
+[anonymous]:thmDecl MLEST.MRPPT.dep_rep_mixed: lean4lean took 3996
+[anonymous]:thmDecl MLEST.Reference.MixedTableSyntax.tableQuery_correct: lean4lean took 17333
+[anonymous]:thmDecl MLEST.MRPPT.quot_def_sharp: lean4lean took 1072
+[anonymous]:thmDecl MLEST.Feferman.Operational.select_colimits: lean4lean took 2199
+[anonymous]:thmDecl MLEST.CompositionArithmetic.InternalCat.CylinderIndex.triple_triangle_cover: lean4lean took 2347
+[anonymous]:thmDecl MLEST.Feferman.Operational.raised_category_fields: lean4lean took 9828
+[anonymous]:thmDecl MLEST.Feferman.Operational.relational_fields: lean4lean took 1413
+[anonymous]:thmDecl MLEST.Feferman.Operational.raised_restriction_rep: lean4lean took 3732
+[anonymous]:thmDecl MLEST.Feferman.Operational.raised_triangle_rep: lean4lean took 6447
+checked 15345 declarations
+
+exit=0

@@ -1,0 +1,13 @@
+'MLEST.Reference.EffectiveClosure.translateCode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.EffectiveClosure.closeCode_same_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.EffectiveClosure.effectiveZfc_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.EffectiveClosure.effectiveMlest_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.EffectiveClosure.zfcAxiomNumber_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.EffectiveClosure.mlestAxiomNumber_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.EffectiveClosure.verifyZfc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.EffectiveClosure.verifyMlest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.EffectiveClosure.effectiveMlest_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Reference.EffectiveClosure.effective_fragment_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+true
+true

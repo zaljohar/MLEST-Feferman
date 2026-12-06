@@ -1,0 +1,3 @@
+lake env leanchecker-paranoid MLEST.Feferman.ReferenceConsistency (exit 0)
+lake env leanchecker-paranoid MLEST.Feferman.Operational.SmallCommaKan (exit 0)
+leanexport for the two listed endpoint theorems (exit 0)

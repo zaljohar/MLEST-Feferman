@@ -1,0 +1,32 @@
+{
+  "original_files_preserved": 522,
+  "new_lean_modules_since_integrated": 9,
+  "feferman_modules": 21,
+  "new_source_lines": 3338,
+  "admission_scan_matches": [],
+  "build_exit_code": 2,
+  "kernel_checked": false,
+  "full_programme_completed": false,
+  "changed_or_added_since_integrated": [
+    "AuditFeferman.lean",
+    "FEFERMAN_COMPLETION_CHECKPOINT.md",
+    "FEFERMAN_STATUS.md",
+    "MLEST/Feferman/DefinableReservoir.lean",
+    "MLEST/Feferman/ExtendedSchemas.lean",
+    "MLEST/Feferman/MediatorLaws.lean",
+    "MLEST/Feferman/ModelAssembly.lean",
+    "MLEST/Feferman/OrderedAdvance.lean",
+    "MLEST/Feferman/OrderedEnlargement.lean",
+    "MLEST/Feferman/Progress.lean",
+    "MLEST/Feferman/RepresentedKan.lean",
+    "MLEST/Feferman/SecondChoice.lean",
+    "feferman-source.sha256",
+    "scripts/check-feferman.sh",
+    "verification-feferman/checkpoint-attempt.log",
+    "verification-feferman/corrected-expanded-source.sha256.log",
+    "verification-feferman/feferman-source.sha256.log",
+    "verification-feferman/mrppt-complete-source.sha256.log",
+    "verification-feferman/mrppt-completion-source.sha256.log",
+    "verification-feferman/mrppt-draft-source.sha256.log"
+  ]
+}
