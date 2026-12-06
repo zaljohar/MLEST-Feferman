@@ -1,0 +1,74 @@
+{
+  "sha256_checks": {
+    "feferman-reviewed-source.sha256": {
+      "count": 72,
+      "passed": 72,
+      "failures": []
+    },
+    "feferman-diagram-bridge.sha256": {
+      "count": 4,
+      "passed": 4,
+      "failures": []
+    },
+    "feferman-remaining-obligations.sha256": {
+      "count": 11,
+      "passed": 11,
+      "failures": []
+    },
+    "feferman-semantic-audit-source.sha256": {
+      "count": 7,
+      "passed": 7,
+      "failures": []
+    },
+    "feferman-first-order.sha256": {
+      "count": 3,
+      "passed": 3,
+      "failures": []
+    },
+    "feferman-zfc-reference.sha256": {
+      "count": 5,
+      "passed": 5,
+      "failures": []
+    },
+    "feferman-bit-frames.sha256": {
+      "count": 5,
+      "passed": 5,
+      "failures": []
+    },
+    "verification-feferman-remaining-obligations/checked/export.sha256": {
+      "count": 1,
+      "passed": 1,
+      "failures": []
+    },
+    "verification-feferman-remaining-obligations/comparator/reference.sha256": {
+      "count": 2,
+      "passed": 2,
+      "failures": []
+    }
+  },
+  "historical_axiom_log_checks": {
+    "AuditFefermanDiagramBridge.lean": {
+      "expected": 13,
+      "recorded": 13,
+      "exact_inventory": true,
+      "unexpected_axioms": {}
+    },
+    "AuditFefermanRemainingObligations.lean": {
+      "expected": 67,
+      "recorded": 67,
+      "exact_inventory": true,
+      "unexpected_axioms": {}
+    },
+    "AuditFefermanSemanticGroups.lean": {
+      "expected": 27,
+      "recorded": 27,
+      "exact_inventory": true,
+      "unexpected_axioms": {}
+    }
+  },
+  "dependency_pins_match_recorded_log": true,
+  "recorded_dependency_count": 9,
+  "comparator_recorded": "Comparator exit code: 0",
+  "lean_version_recorded": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fresh_lean_execution": false
+}
