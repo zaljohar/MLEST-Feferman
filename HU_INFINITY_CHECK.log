@@ -1,0 +1,13 @@
+MLEST/HUInfinity/Assembly.lean: OK
+MLEST/HUInfinity/Endpoint.lean: OK
+MLEST/HUInfinity/Hereditary.lean: OK
+MLEST/HUInfinity/IndiscernibleShift.lean: OK
+MLEST/HUInfinity/MeasurableShift.lean: OK
+MLEST/HUInfinity/NNO.lean: OK
+MLEST/HUInfinity/Operations.lean: OK
+MLEST/HUInfinity/ShiftCore.lean: OK
+AuditHUInfinity.lean: OK
+scripts/check-hu-infinity.sh: OK
+HU_INFINITY_TWO_CONSTRUCTIONS.md: OK
+BLOCKED: pinned Lean/Lake missing; no new compilation or verification performed
+exit code: 2
