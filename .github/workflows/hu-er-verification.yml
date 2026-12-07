@@ -45,9 +45,10 @@ jobs:
             bwrap --unshare-all --die-with-parent --ro-bind / / --dev /dev --proc /proc -- /bin/true
           } 2>&1 | tee "$evidence/host-preflight.log"
           sha256sum -c verification-hu-er/current-source.sha256
-          rg --no-filename '^import Mathlib' MLEST -g '*.lean' |
-            cut -d ' ' -f 2 | sort -u | xargs lake exe cache get 2>&1 |
-            tee "$evidence/mathlib-cache.log"
+          imports=$(grep -rhE --include='*.lean' '^import Mathlib[.]' MLEST |
+            awk '{print $2}' | sort -u)
+          mapfile -t targets <<< "$imports"
+          lake exe cache get "${targets[@]}" 2>&1 | tee "$evidence/mathlib-cache.log"
 
       - name: Run the five locks and seven semantic audits
         shell: bash
