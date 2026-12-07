@@ -1,0 +1,22 @@
+def MLEST.HUInfinity.ER.SingleER : (I : Type) → [LinearOrder I] → Prop :=
+fun I [LinearOrder I] =>
+  ∀ (c : MLEST.HUInfinity.ER.Coloring I) (N : ℕ), ∃ a, StrictMono a ∧ MLEST.HUInfinity.ER.Homogeneous a c
+def MLEST.HUInfinity.ER.ERPartitionTheorem : Prop :=
+MLEST.HUInfinity.ER.SingleER MLEST.HUInfinity.ER.PartitionIndex
+MLEST.HUInfinity.hu_two_level_of_singleER (δ : Cardinal.{0}) (hδ : Cardinal.aleph0 < δ)
+  (H : MLEST.HUInfinity.ER.SingleER δ.ord.ToType) : MLEST.HUInfinity.HUTwoLevelExists
+MLEST.HUInfinity.hu_feferman_of_singleER (δ : Cardinal.{0}) (hδ : Cardinal.aleph0 < δ)
+  (H : MLEST.HUInfinity.ER.SingleER δ.ord.ToType) : MLEST.HUInfinity.HUFefermanModelExists
+MLEST.HUInfinity.hu_two_level_from_ER (H : MLEST.HUInfinity.ER.ERPartitionTheorem) : MLEST.HUInfinity.HUTwoLevelExists
+MLEST.HUInfinity.hu_feferman_from_ER (H : MLEST.HUInfinity.ER.ERPartitionTheorem) :
+  MLEST.HUInfinity.HUFefermanModelExists
+'MLEST.HUInfinity.LargeSeed.represent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.exists_large_stage_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.rows_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.exists_rank_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.readoutLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.theoryLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.fixedArithmeticLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.ground_named_nno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_two_level_from_ER' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_feferman_from_ER' depends on axioms: [propext, Classical.choice, Quot.sound]

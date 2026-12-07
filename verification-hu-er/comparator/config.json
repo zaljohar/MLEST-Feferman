@@ -1,0 +1,10 @@
+{
+  "challenge_module": "HUERReference",
+  "solution_module": "MLEST.HUInfinity.ERFinal",
+  "theorem_names": [
+    "MLEST.HUInfinity.hu_two_level_from_ER",
+    "MLEST.HUInfinity.hu_feferman_from_ER"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

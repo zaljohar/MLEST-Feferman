@@ -1,0 +1,13 @@
+check	status
+L1 Independent Comparator	PASS
+L2 Fresh Lean build and trust-zero endpoint	PASS
+L3 Paranoid replay	PASS
+L4 Four external proof checkers	PASS
+L5 Pinned source integrity and exact export repeat	PASS
+S1 Syntax and language fidelity	PASS
+S2 Definitions and theorem-statement fidelity	PASS
+S3 Axiom and schema fidelity	PASS
+S4 Simultaneous model construction	PASS
+S5 Induction and arithmetic interpretations	PASS
+S6 Dependency and assumption audit	PASS
+S7 Soundness and final endpoint correspondence	PASS

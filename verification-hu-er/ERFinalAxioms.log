@@ -1,0 +1,21 @@
+'MLEST.HUInfinity.exists_rank_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.readoutLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.theoryLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.arithmeticLaws_of_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_hasCompositionTable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_hasHUNNO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_twoLevelTheory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_two_level_of_singleER' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_feferman_of_singleER' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_two_level_from_ER' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_feferman_from_ER' depends on axioms: [propext, Classical.choice, Quot.sound]
+MLEST.HUInfinity.hu_two_level_from_ER (H : MLEST.HUInfinity.ER.ERPartitionTheorem) : MLEST.HUInfinity.HUTwoLevelExists
+MLEST.HUInfinity.hu_feferman_from_ER (H : MLEST.HUInfinity.ER.ERPartitionTheorem) :
+  MLEST.HUInfinity.HUFefermanModelExists
+def MLEST.HUInfinity.ER.ERPartitionTheorem : Prop :=
+MLEST.HUInfinity.ER.SingleER MLEST.HUInfinity.ER.PartitionIndex
+def MLEST.HUInfinity.ER.SingleER : (I : Type) → [LinearOrder I] → Prop :=
+fun I [LinearOrder I] =>
+  ∀ (c : MLEST.HUInfinity.ER.Coloring I) (N : ℕ), ∃ a, StrictMono a ∧ MLEST.HUInfinity.ER.Homogeneous a c

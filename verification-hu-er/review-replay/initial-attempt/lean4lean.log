@@ -1,0 +1,9 @@
+[anonymous]:thmDecl MLEST.MRPPT.dep_rep_mixed: lean4lean took 1507
+[anonymous]:thmDecl MLEST.Feferman.Operational.relational_fields: lean4lean took 1404
+[anonymous]:thmDecl MLEST.Feferman.Operational.raised_restriction_rep: lean4lean took 3443
+[anonymous]:thmDecl MLEST.Feferman.Operational.raised_triangle_rep: lean4lean took 5538
+[anonymous]:thmDecl MLEST.CompositionArithmetic.InternalCat.CylinderIndex.triple_triangle_cover: lean4lean took 2188
+[anonymous]:thmDecl MLEST.MRPPT.exp_rep_mixed: lean4lean took 1034
+[anonymous]:thmDecl MLEST.Feferman.Operational.raised_category_fields: lean4lean took 8684
+[anonymous]:thmDecl MLEST.Reference.MixedTableSyntax.tableQuery_correct: lean4lean took 5466
+uncaught exception: at MLEST.HUInfinity.ER.ArithmeticLaws: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit

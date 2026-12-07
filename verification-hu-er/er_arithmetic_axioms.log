@@ -1,0 +1,11 @@
+'MLEST.HUInfinity.ER.ArithmeticSyntax.stageNamed_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.transfer_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.extracted_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.exactLowerData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.NamedLowerData.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.NamedLowerData.lower_z2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_hasZ2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_hasFirstPA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_twoLevelTheory' depends on axioms: [propext, Classical.choice, Quot.sound]

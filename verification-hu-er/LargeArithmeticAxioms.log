@@ -1,0 +1,9 @@
+'MLEST.HUInfinity.LargeArrayData.arithmeticReadingAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.arithmeticZ2At' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.ground_arithmetic_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.ground_arithmetic_comprehension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.ground_arithmetic_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.arithmeticGraphAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.arithmeticLaws_of_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,49 @@
+S1 Syntax and language fidelity
+'MLEST.HUInfinity.ER.CountableDiagram.query_eq_auxEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.nnoLaw_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.nnoLaw_correct' depends on axioms: [propext, Quot.sound]
+'MLEST.HUInfinity.FirstNNOSyntax.named_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+S2 Definitions and theorem-statement fidelity
+'MLEST.HUInfinity.ER.CountableDiagram.frame_hasCompositionTable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_hasHUNNO' depends on axioms: [propext, Classical.choice, Quot.sound]
+S3 Axiom and schema fidelity
+'MLEST.HUInfinity.ER.CountableDiagram.frame_fixedComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_choice2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_uc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_uniformity2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.strength_schema_fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
+S4 Simultaneous model construction
+'MLEST.HUInfinity.exists_rank_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.hu_two_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_feferman_of_two_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+S5 Induction and arithmetic interpretations
+'MLEST.HUInfinity.ER.CountableDiagram.frame_ind1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_hasFirstPA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_hasZ2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.nno_of_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+S6 Dependency and assumption audit
+'MLEST.HUInfinity.ER.finiteER_of_singleER' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_two_level_from_ER' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_feferman_from_ER' depends on axioms: [propext, Classical.choice, Quot.sound]
+S7 Soundness and final endpoint correspondence
+AuditHUErSemanticGroups.lean:77:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+AuditHUErSemanticGroups.lean:78:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MLEST.HUInfinity.HUERReview.reference_consistent_from_hu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_twoLevelTheory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.Feferman.unlimited_reference_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]

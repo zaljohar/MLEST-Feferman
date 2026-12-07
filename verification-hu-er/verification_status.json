@@ -1,0 +1,13 @@
+{
+  "integrated_build_exit_status": 0,
+  "final_axiom_audit_exit_status": 0,
+  "build_summary": "Build completed successfully (6961 jobs).",
+  "final_axiom_dependencies": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "explicit_remaining_premise": "MLEST.HUInfinity.ER.ERPartitionTheorem",
+  "no_ground_model_hypotheses": true,
+  "no_frozen_lean_changes": true
+}

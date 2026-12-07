@@ -1,0 +1,11 @@
+'MLEST.HUInfinity.ER.CountableDiagram.frame_atLevel2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_fixedComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_ind1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_first_finite_sets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_first_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_choice2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.frame_hasCompositionTable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

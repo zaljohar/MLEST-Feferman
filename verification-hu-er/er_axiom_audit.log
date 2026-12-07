@@ -1,0 +1,18 @@
+'MLEST.HUInfinity.ER.finiteER_of_singleER' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.requests_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.generators_fip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.exists_pattern_ultrafilter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.color_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.eventually_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.support_tarski_vaught' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.translate_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.groundEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.translate_fixed_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.fixed_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.exists_ER_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.exists_countable_ER_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.transfer' depends on axioms: [propext, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.fixed_code_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.fixed_code_representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

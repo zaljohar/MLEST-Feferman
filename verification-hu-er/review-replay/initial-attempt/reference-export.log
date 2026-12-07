@@ -1,0 +1,18 @@
+HUERReference.lean:24:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+HUERReference.lean:76:25: error: Function expected at
+  ChoiceAt
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  m
+
+Hint: The identifier `ChoiceAt` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+HUERReference.lean:79:8: warning: declaration uses `sorry`
