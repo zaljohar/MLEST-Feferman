@@ -1,0 +1,63 @@
+name: HU Erdős–Rado verification
+on:
+  push:
+    branches: [HU]
+  pull_request:
+    branches: [HU]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release and Bubblewrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap zstd
+          toolchain=$(cat lean-toolchain)
+          version=${toolchain#leanprover/lean4:v}
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          archive="lean-${version}-linux.tar.zst"
+          curl -fL --retry 3 "https://github.com/leanprover/lean4/releases/download/v${version}/${archive}" -o "$RUNNER_TEMP/$archive"
+          tar --zstd -xf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/$archive"
+          echo "$RUNNER_TEMP/lean-${version}-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Check the host and obtain pinned Mathlib dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence=verification-hu-er/ci-replay
+          mkdir -p "$evidence"
+          {
+            lean --version
+            bwrap --version
+            for tool in lake leanexport leanchecker-paranoid lean4lean con-leche con-ron nanoda_bin; do
+              command -v "$tool"
+            done
+            bwrap --unshare-all --die-with-parent --ro-bind / / --dev /dev --proc /proc -- /bin/true
+          } 2>&1 | tee "$evidence/host-preflight.log"
+          sha256sum -c verification-hu-er/current-source.sha256
+          rg --no-filename '^import Mathlib' MLEST -g '*.lean' |
+            cut -d ' ' -f 2 | sort -u | xargs lake exe cache get 2>&1 |
+            tee "$evidence/mathlib-cache.log"
+
+      - name: Run the five locks and seven semantic audits
+        shell: bash
+        run: bash scripts/check-hu-er.sh verification-hu-er/ci-replay
+
+      - name: Upload verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HU-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: verification-hu-er/ci-replay/
+          if-no-files-found: warn
+          retention-days: 14
