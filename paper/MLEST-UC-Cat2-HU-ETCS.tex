@@ -1,0 +1,1238 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\setlength{\emergencystretch}{3em}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Hereditarily Uniform Sets and the Category of Categories},
+  pdfauthor={Zuhair Al-Johar},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Hereditarily Uniform Sets and the Category of Categories}
+\author{Zuhair Al-Johar\thanks{University of Baghdad}}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Abstract}\label{abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+One strengthened MLEST model supports two categorical constructions. The
+ambient \(\mathrm{Cat}_2\) collects all second-membership category codes
+and their represented functors, with represented versions of Yoneda,
+Freyd and Kan extension. Its category of hereditarily uniform sets
+satisfies ETCS, with a natural numbers object supplied by an Erdős--Rado
+construction. The two categories share exact graph data. In particular,
+internal categories in the HU universe have the same functors and
+transformations as their ambient copies, and their exponentials retain
+the universal property against ambient parameter categories. We identify
+the limit of this agreement and compare it with Adam Lewicki's coherence
+observation for NF.
+
+\section{\texorpdfstring{The underlying theory
+\texorpdfstring{$\mathsf{MLEST}_{\mathrm{UC}}$}{MLEST-UC}}{The underlying theory }}\label{the-underlying-theory}
+
+Write \(\mathsf{MLEST}_{\mathrm{UC}}\) for the base membership theory
+used here, including uniform collection. In the Lean development this is
+the predicate \texttt{Theory} in \texttt{MLEST/Specification.lean}. The
+indices are positive integers and all relations \(\in_i\) have one
+common nonempty carrier. Write \(E_i(a)=\{x:x\in_i a\}\) externally,
+write \(b\subseteq_i a\) for inclusion of those extensions, and put
+\(U_i(a)\) for \(E_{i-1}(a)=E_i(a)\) when \(i\ge2\). The axioms of the
+base theory are as follows.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Extensionality at each level.} \(E_i(a)=E_i(b)\) implies
+  \(a=b\).
+\item
+  \textbf{Lower-language comprehension.} For \(i\ge2\), every unary
+  first-order predicate in equality and \(\in_1,\ldots,\in_{i-1}\), with
+  finite parameters from the carrier, has an exact representative at
+  level \(i\).
+\item
+  \textbf{Adjacent uniformity.} For a predicate of that lower language
+  whose parameters are all \(U_i\)-uniform, if \(a\) represents it at
+  level \(i\) and \(a\notin_i a\), then \(U_i(a)\).
+\item
+  \textbf{Uniform universal set.} For each \(i\ge2\), some
+  \(U_i\)-uniform label has the whole carrier as its \((i-1)\)st
+  extension.
+\item
+  \textbf{Uniform powerset.} If \(U_i(a)\), there is a \(U_i\)-uniform
+  label whose \((i-1)\)st extension consists of exactly the labels \(b\)
+  satisfying \(b\subseteq_{i-1}a\).
+\item
+  \textbf{Uniform collection (UC).} If every \(i\)th member of \(a\) is
+  \(U_i\)-uniform, then \(U_i(a)\). This is an axiom for every \(i\ge2\)
+  and has no definability condition on the extension of \(a\).
+\item
+  \textbf{First-language induction.} For each unary first-language
+  predicate with parameters, truth at first zero and preservation under
+  first successor on first natural objects imply truth of the predicate
+  at every first natural object. Zero has empty first extension, and
+  first successor adjoins the predecessor to its first extension. The
+  first natural objects are the first ordinals that, together with all
+  their first members, are zero or successors.
+\end{enumerate}
+
+\subsection{The expansion used for category
+theory}\label{the-expansion-used-for-category-theory}
+
+For the exact \(\mathrm{Cat}_2\) construction, the checked theorem
+\texttt{internal\_cat} in \texttt{InternalCategoryOfCategories.lean}
+uses the following inputs. Extensionality at levels one and two comes
+from the base theory. The expanded theory provides three further inputs.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{First finite sets.} Every finite list of labels has a first
+  representative whose members are exactly the labels on the list. This
+  supplies first pairs, triples and records.
+\item
+  \textbf{Fixed-container comprehension at level two.} A formula may use
+  equality and arbitrary first-membership atoms. In a second-membership
+  atom \(t\in_2 a\), the right argument \(a\) must be a fixed parameter
+  of the defining formula. The unary predicate so defined has an exact
+  second-level representative.
+\item
+  \textbf{Exact functor composition table.} There is a second-level
+  label \(\Gamma\) such that \[
+  z\in_2\Gamma
+  \quad\Longleftrightarrow\quad
+  \exists f,g,h\;\bigl(z=[f,g,h]\ \wedge\ 
+  \operatorname{Comp}_2(f,g,h)\bigr).
+  \] Here \([f,g,h]\) is a first triple. The predicate
+  \(\operatorname{Comp}_2\) says that \(f,g\) are composable valid
+  second-level functor codes and that the exact graphs of \(h\) give
+  their composite \(g\circ f\). Exactness excludes every other label
+  from the table.
+\end{itemize}
+
+The exact table makes the collections of category and functor codes
+accessible through fixed-container tests. Every category appears as the
+source of its identity functor and every functor appears in a composable
+triple with an identity. Fixed-container comprehension collects these
+codes and represents the structure graphs. The record for the resulting
+category is itself one of the category codes it collects. This explains
+the use of the extra axioms in the construction. UC serves a distinct
+role later. At level two it makes collections of HU elements uniform and
+underlies the hereditary collection argument. The common-model theorem
+supplies the expanded axioms and represented selectors together with HU
+recursion on the same carrier.
+
+\section{\texorpdfstring{The category
+\(\mathrm{Cat}_2\)}{The category \textbackslash mathrm\{Cat\}\_2}}\label{the-category-mathrmcat_2}
+
+First finite sets and first extensionality provide a unique Kuratowski
+pair \([x,y]=\{\{x\},\{x,y\}\}_1\) and hence finite records. An exact
+grade-two map contains only typed pair labels and gives exactly one
+value per input. A category code is the record
+\([O,[M,[s,[t,[e,k]]]]]\). Its objects and arrows are the second
+extensions of \(O\) and \(M\). The graphs \(s,t,e\) are source, target
+and identity. The field \(k\) consists of triples \([g,f,h]\) for
+composable arrows with \(h=g\circ f\). Their equations are the endpoint,
+unit and associativity laws. A functor code contains the endpoint
+records and exact object and arrow maps preserving these laws.
+
+The checked category \(\mathrm{Cat}_2\) has exactly the category codes
+as objects and exactly the functor codes as arrows. Its own record
+belongs to its object container. In particular, this construction is not
+restricted to hereditary-uniform objects. For any two of its objects
+\(C,D\), the level-two cylinder construction represents the functors
+\(C\to D\) and their transformations as another category \([C,D]_2\). A
+cylinder is a functor \(C\times[1]\to D\). Its component at \(c\) is the
+image of \((1_c,0\to1)\). Composition is represented via two adjacent
+faces of a triangle, and the tetrahedral filler gives associativity. We
+use these established results from {[}3{]}; the added issue below is
+when the functor category also carries an ordinary evaluator with the
+exponential universal property.
+
+\subsection{The represented universal
+theorems}\label{the-represented-universal-theorems}
+
+The following results are established in the strengthened membership
+theory over the represented category codes, with the finite-grade
+readouts indicated. They give the scope of the categorical results
+available on the carrier.
+
+\textbf{Yoneda.} For a represented category \(C\), an object \(c\), and
+a presheaf \(P\) with represented finite-grade data, evaluation at
+\(1_c\) gives \[
+\operatorname{Nat}_{\mathrm{rep}}\bigl(C(-,c),P\bigr)\cong P(c).
+\] Its inverse sends an element \(p\) to the rule
+\(u:a\to c\mapsto P(u)(p)\). Naturality at \(u\) proves that evaluating
+and reconstructing recover the original transformation. The same
+equation gives naturality in the object and presheaf arguments. The
+representable has operational-grade-three graphs. An action graph at
+grade \(k\) gives a representing graph for the transformation at
+\(k+1\). The readout itself is the original element of the fiber.
+
+\textbf{Freyd.} Let \(G:D\to B\) be represented. The hypotheses are
+represented local smallness and represented solution families, with
+completeness of \(D\) and preservation by \(G\) for the represented
+small diagrams specified by a reservoir. Smallness is witnessed by
+represented embeddings into the reservoir, with room for the finite
+parallel-pair shape. Limits and preservation mean actual universal cone
+equations on represented diagrams with the required finite-grade
+readouts. The relevant generating diagrams are discrete families and
+parallel pairs. For a general represented small diagram, assemble the
+products over its objects and arrows. From the object product form two
+maps to the product over arrows, with \(h:i\to j\) components
+\(D(h)\pi_i\) and \(\pi_j\). Their equalizer projects to a cone. A cone
+first determines a unique map to the object product and its
+compatibility equations say precisely that this map factors through the
+equalizer. The reverse argument recovers any cone and proves uniqueness.
+If the products and equalizer are preserved, the argument in the
+codomain proves preservation of this limit. For the existence proof
+below the corresponding permissible product and equalizer families are
+obtained from the represented solution family and the represented small
+endomorphism family.
+
+Fix \(b\in B\) and consider \((b\downarrow G)\). Its objects are arrows
+\(b\to Gd\), and maps are arrows \(d\to d'\) compatible with the
+displayed arrows. Take the product \(p\) of the underlying objects of a
+small solution family. Preservation gives the arrow \(v:b\to Gp\)
+inducing all the solution arrows by projection. The solution property
+shows that \((p,v)\) is weakly initial. Represent its endomorphisms by
+filtering the hom graph with the equation \(G(h)v=v\). Equalize them
+against the identity by taking the two maps to the product of the
+corresponding copies of \(p\) and their equalizer \(e:z\to p\).
+Preservation gives a lift of \(v\) to \(b\to Gz\) since \(v\) equalizes
+the image endomorphisms. The map \(e\) is monic and is a map in the
+comma category. Weak initiality gives \(t:p\to z\) there. Since \(et\)
+is an endomorphism of \((p,v)\), \(ete=e\), and monicity yields
+\(te=1_z\). Thus \(z\) is also weakly initial. For two parallel maps
+\(f,g:z\to w\) in the comma category, take their preserved equalizer
+\(k:q\to z\) there, using preservation to lift the displayed arrow.
+Obtain \(s:p\to q\) by weak initiality of \(p\). The endomorphism
+\(eks\) satisfies \(ekse=e\), so \(kse=1_z\). Consequently \(f=g\). This
+proves initiality.
+
+Use the represented selector to choose the universal arrows together in
+a raised graph. Their candidate predicate is a lower-grade graph
+predicate once the bound on the graphs being read is fixed. An arrow
+\(u:b\to b'\) induces the unique \(L(u):Lb\to Lb'\) whose image under
+\(G\) takes the chosen arrow at \(b\) to the chosen arrow at \(b'\)
+composed with \(u\). Testing this equation defines the arrow graph.
+Uniqueness proves the unit and composition equations for \(L\). The
+bijection sends \(h:Lb\to d\) to \(G(h)\eta_b\). Initiality gives its
+inverse. The defining equation for \(L(u)\) and functoriality of \(G\)
+prove naturality in \(b\) and \(d\). The universal-arrow predicate tests
+\(b\to Gd\) and the existence and uniqueness of a factor for every typed
+\(b\to Gd'\), all using fixed category and functor graphs. The choice
+relation selects the object and universal arrow together. The frozen
+endpoint puts the object, arrow and unit graphs and the four-place hom
+readout at operational grade four.
+
+\subsection{Pointwise left and right Kan
+extensions}\label{pointwise-left-and-right-kan-extensions}
+
+For represented \(K:S\to B\) and \(F:S\to C\), a pointwise left Kan
+construction uses \((K\downarrow b)\) at each \(b\). Its objects are
+pairs \((s,u:Ks\to b)\). An arrow from \((s,u)\) to \((s',u')\) is
+\(a:s\to s'\) with \(u'K(a)=u\). Objects, arrows and their structure
+maps use joins on the given graphs and the displayed equality.
+Projection to \(S\) takes the first coordinate on objects and returns
+\(a\) on arrows. The diagram in \(C\) is its composite with \(F\). A
+represented cocone is exactly a represented family on the pairs
+satisfying the comma-arrow equations. To pass between the graph
+readouts, reindex a family along the tuple representation of the comma
+objects, and reverse along its coordinate projection. The pointwise
+identity of the two composite reindexings follows from uniqueness of
+tuple decoding. The compatibility equations are identical under this
+change of indices. Thus a universal cocone for the represented small
+diagram gives the local colimit property for the comma-shaped graph
+families at the appropriate raised grade. In the reverse direction, a
+compatible cocone over the diagram can be decoded to a comma-indexed
+family by the inverse reindexing, after raising the fixed input graphs
+to a common bound. A mediator for that family therefore mediates the
+original diagram cocone. Any other such mediator factors the decoded
+family and is equal to the first.
+
+For the size-based sufficient condition, the object part is a fiber
+family of arrows \(Ks\to b\), indexed by objects \(s\). Given the
+specified reservoir bounds and a common finite grade bound on the local
+witnesses, use represented choice on the family of admissible fiber
+injections, then collect the chosen maps in a raised graph. An object is
+injected by the pair consisting of its index code and its fiber code.
+For arrows use the source-category arrow index \(a:s\to s'\) separately
+from the target leg \(u':Ks'\to b\). The latter lies in the represented
+hom collection in \(B\) with those endpoints. The source leg is forced
+to be \(u'K(a)\), so the pair \((a,u')\) determines the entire comma
+arrow. Restrict the corresponding hom injection in \(B\) to the
+admissible target legs, then pair its value with the image of \(a\)
+under the source-arrow injection. The square injection into the
+reservoir allows the paired codes to serve as smallness witnesses.
+Injectivity follows successively from injectivity of the square coding,
+the index map, and each fiber injection. This hypothesis supplies small
+represented comma-diagram presentations when the stated small-diagram
+cocompleteness is available. Neither the existence of all fiber bounds
+at a common finite grade nor the reservoir injection follows merely from
+a comma category's being represented.
+
+\textbf{At a stage.} Suppose the requisite local colimits exist at each
+grade \(r\) on a tail starting at one common finite grade, uniformly for
+every \(b\). At grade \(r\) the local universal property tests all
+grade-\(r\) cocone graphs and uniquely factors them by arrows in \(C\).
+The witness predicate quantifies over those graphs at grade \(r\), so it
+is representable at \(r+1\). Use the selector at \(r+1\) to choose the
+apex and graph together for each \(b\). Write the selected colimit as
+\(\lambda^r_{s,u}:Fs\to L_r b\) for each \(b\). For \(v:b\to b'\), the
+maps \(\lambda^r_{s,vu}\) form a cocone and define \(L_r(v)\) by the
+colimit property. Identities and composition follow by testing on each
+canonical leg. The unit at \(s\) is \(\lambda^r_{s,1_{Ks}}\). Naturality
+follows from the canonical arrow in the comma category and the
+definition of \(L_r\) on arrows. The frozen stage statement represents
+object, arrow and unit graphs at \(r+2\).
+
+Let \(H:B\to C\) be represented. For a stage transformation
+\(\beta:L_r\to H\) its readout along \(K\) is
+\(\beta_{Ks}\lambda^r_{s,1}\). Conversely a represented
+\(\alpha:F\to HK\) gives cocones with legs \(H(u)\alpha_s\). The
+comma-arrow equations follow from naturality of \(\alpha\). Whenever
+these cocones lie within the stage bound, they determine a unique map
+\(L_r b\to Hb\) at each \(b\). These maps are natural because either
+composite around the naturality square has the same composites with the
+legs. Taking \(u=1\) recovers \(\alpha\). Conversely \[
+\beta_b\lambda^r_{s,u}
+=\beta_b L_r(u)\lambda^r_{s,1}
+=H(u)\beta_{Ks}\lambda^r_{s,1}.
+\] Thus the local universal property recovers the original components
+from their readout. Each construction has an exact finite-grade graph
+obtained from the fixed inputs and a colimit mediator predicate. A
+finite grade suffices because there are finitely many named input graphs
+in any one of these formulas and finitely many uses of grade raising.
+
+\textbf{Across stages.} For \(s\ge r\) on the tail the lower-grade
+cocone can be lifted and read at the higher grade. It determines
+\(L_s b\to L_r b\), by the higher-stage colimit property. The defining
+equality on legs proves naturality and compatibility of comparisons
+under composition. Precomposition of a stage transformation with this
+comparison raises it to the later stage. Its readout along \(K\) is
+unchanged. The direct limit is the disjoint union of stage values modulo
+agreement after transition to a common later stage, taking values of
+graphs on their specified domains. Surjectivity follows because any
+represented transformation \(F\to HK\) has a finite grade, and forming
+its cocone graphs requires only finitely many further levels, so at a
+sufficiently late stage the preceding construction represents its
+mediator. For injectivity, if two stage transformations have the same
+readout, transport them to a common later stage. The displayed equality
+gives the same composites with every leg. The local uniqueness property
+identifies their graph values there. Thus readout induces a bijection.
+Postcomposition in \(H\) commutes with readout by associativity. Under
+precomposition in \(F\), the comparison of the local colimits is induced
+by composing their legs with the given transformation in \(F\). The same
+uniqueness argument proves compatibility with transitions, and
+evaluation on the identity legs gives the required naturality. Replacing
+the categories by their opposites uses represented reversal of source
+and target and reverses composition. It turns \((b\downarrow K)\) into
+the opposite of the corresponding left comma category, limits into
+colimits, and reverses the universal transformation, giving the right
+Kan statement. The formal endpoint codes each finite comparison and
+stage map. The direct limit and its indexing sequence are used
+externally.
+
+\subsection{Feferman's requirements}\label{fefermans-requirements}
+
+Feferman {[}1{]} separates categories of structures, functor categories,
+arithmetic and collection operations, and relative consistency. The
+exact self-containing \(\mathrm{Cat}_2\) and the represented relational
+and mixed structure categories address the first requirement. Level-two
+cylinder categories and their raised counterparts address the second.
+Their existence as categories and the availability of an ordinary
+same-grade exponential are separate properties. The third receives first
+PA, internal second-order arithmetic, canonical quotients with
+represented mediators, and indexed sections for flat represented
+families with a raised evaluator. The membership-raised presheaf result
+adds the corresponding graded power, exponential and dependent-product
+constructions. Yoneda, Freyd and Kan show how far universal-property
+arguments survive with explicit representation bounds. Their smallness
+and limit hypotheses are part of the statements.
+
+The base strengthened reference theory has a ZFC finite-stage model
+argument and a checked nonderivability theorem {[}3{]}. The HU extension
+uses the Erdős--Rado input given in Section 5. The result realizes a
+membership-raised reformulation of Feferman's requirements. The ordinary
+ungraded package is subject to Ernst's obstruction {[}7{]}, and the
+universal discrete example below locates a same-grade obstruction within
+this model. Largeness refers to collections on the internal common
+carrier, including its universal extension, with ambient ZFC used for
+the model construction.
+
+\section{Hereditarily uniform objects and
+maps}\label{hereditarily-uniform-objects-and-maps}
+
+Let \(A\) be the carrier and \(E_i(a)=\{x\in A:x\in_i a\}\) the external
+extension of a label at membership \(i\). Each membership is
+extensional. Write \(U_2(a)\) for \(E_1(a)=E_2(a)\). A first-transitive
+label \(t\) satisfies \(x\in_1 y\in_1 t\Rightarrow x\in_1 t\). Say that
+\(a\) is hereditarily uniform, or HU, if some first-transitive \(t\)
+contains \(a\) at level one and every first member of \(t\) is uniform.
+Thus \(a\) is uniform, and each of its first or second members is HU,
+witnessed by the same \(t\).
+
+Two forms of comprehension are used below. Any first-language unary
+predicate can be represented at grade two. At grade two we may also use
+second-membership atoms with named, fixed right arguments. We call this
+fixed-container comprehension. Uniform collection says that a label all
+of whose second members are uniform is itself uniform.
+
+\textbf{Hereditary collection.} If every second member of \(a\) is HU,
+uniform collection first makes \(a\) uniform. For a first member \(x\)
+of \(a\), consider the first-language predicate selecting \(y\) in every
+first-transitive label containing \(x\). Every selected \(y\) is
+uniform, since one of those labels witnesses \(\mathrm{HU}(x)\). Use
+first-language comprehension at level two to represent the union of
+these predicates together with the label \(a\). Its members are uniform,
+so it has the same first and second extensions. It is first-transitive.
+A first member of \(a\) belongs to its own predicate, and a first member
+of a selected \(y\) lies in each of the transitive containers used to
+select \(y\). This label witnesses \(\mathrm{HU}(a)\). The first-member
+version follows by representing the given first extension at grade two.
+Hereditary collection makes the representative uniform, and first
+extensionality identifies it with the given label.
+
+Represented subsets of HU objects are therefore HU. Hereditary
+collection also makes the first Kuratowski pair
+\(\langle x,y\rangle=\{\{x\},\{x,y\}\}_1\) HU whenever \(x\) and \(y\)
+are HU. Conversely if the pair is HU, membership closure applied twice
+shows that its coordinates are HU. Iteration gives the corresponding
+facts for finite tuples.
+
+An arrow \(a\to b\) is an exact second-level graph on first-pair labels.
+Every graph member must be a pair with first coordinate in \(E_2(a)\)
+and second coordinate in \(E_2(b)\), with one output for every input. If
+\(a\) and \(b\) are HU, every pair in the graph is HU. Hereditary
+collection makes the graph label HU. The same reasoning at first
+membership shows that every exact first graph between HU objects is HU.
+Thus the first and second graph interfaces read the \textbf{same
+labels}, with the same values and endpoints. Identities and composites
+are represented by the diagonal graph and relational composition. The
+defining predicates use only fixed object and graph containers.
+Evaluation on each input verifies associativity and the units, with
+equality of exact codes by extensionality.
+
+\section{The ETCS axioms}\label{the-etcs-axioms}
+
+An elementary topos is a category with finite limits, exponentials and a
+subobject classifier. We prove these and then establish
+well-pointedness, infinity and Choice.
+
+\subsection{Finite limits and a well-pointed terminal
+object}\label{finite-limits-and-a-well-pointed-terminal-object}
+
+Take \(0\) with empty extension, \(1=\{0\}\) and \(2=\{0,1\}\). Each is
+HU by hereditary collection and \(0\ne1\) by extensionality. The exact
+graph with empty domain and the constant graph to \(1\) give the initial
+and terminal maps. Their equations determine them uniquely.
+
+For HU \(a,b\), define \(a\times b\) by the extension of first pairs
+with entries in \(a,b\). Fixed-container comprehension and hereditary
+collection give an HU label. The two coordinate graphs are represented.
+Given \(f:X\to a\) and \(g:X\to b\), the exact graph
+\(x\mapsto\langle f(x),g(x)\rangle\) uses the named graphs of \(f,g\)
+and the first-pair relation. Its projections are \(f,g\), and their
+values determine it by pair injectivity. For \(f,g:a\to b\), the
+equalizer label is the represented subset of \(a\) on which their
+outputs agree. A graph into \(a\) equalized by \(f,g\) factors by using
+the same values in this subset. The inclusion and each such factor are
+represented, and the equation with the inclusion determines the factor.
+Terminal object, binary products and equalizers give finite limits. In
+particular, pullbacks can be read as the pairs on which the two images
+agree.
+
+A point of \(a\) is an arrow \(1\to a\). Every \(x\in_2 a\) gives one
+such arrow and every point has exactly one value. Distinct parallel maps
+have different outputs at some input, since their exact graphs would
+otherwise agree. The corresponding point distinguishes them, so \(1\) is
+a generator. In fact a monic arrow through which every point of its
+codomain factors is an isomorphism. Its values are bijective by the
+point test for monicity and the point-factor condition for surjectivity.
+Its inverse graph is represented by reversing fixed pairs. In addition
+\(0\not\cong1\). These statements give the nondegenerate well-pointed
+structure used in ETCS.
+
+\subsection{Function objects and
+exponentials}\label{function-objects-and-exponentials}
+
+For HU \(a,b\), first-language comprehension at grade two collects the
+exact first graph labels for \(a\to b\). Agreement between first and
+second graphs identifies this extension with all exact second graph
+labels between the same two objects. Each map label is HU, so the
+collection \(b^a\) is HU. Its evaluation has value \(h(x)\) at
+\(\langle h,x\rangle\). Although the graph label \(h\) varies, its
+membership is read at grade one. The collection and domain tests at
+grade two have fixed right arguments. Hence evaluation is represented at
+grade two and is HU.
+
+For a represented \(F:X\times a\to b\), fix each \(x\in_2 X\) and form
+the slice graph \(h_x\) by the equation
+\(h_x(y)=F(\langle x,y\rangle)\). Its values are total and unique by the
+graph laws of \(F\). The slice is HU and hence readable at grade one.
+Testing whether a candidate label is exactly this first graph is a
+fixed-container predicate using the given \(F\), \(X\), \(a\) and \(b\).
+This gives a represented curry \(x\mapsto h_x\). Evaluation recovers
+\(F\). Any other curry satisfying the evaluation equation must supply
+the same graph values at each \((x,y)\), so extensionality gives the
+same \(h_x\) for each \(x\) and then the same curry. The construction
+proves the exponential universal property in \(\mathcal H\) at the
+ordinary grade.
+
+\subsection{Images and the subobject
+classifier}\label{images-and-the-subobject-classifier}
+
+A map is monic precisely when it is injective on elements. An injective
+map cancels by evaluating at each input. Conversely two unequal elements
+with equal image give unequal points with equal composites. If
+\(i:b\to a\) is monic, form its represented image \(S\subseteq a\) by
+projecting the named graph. This subset is HU. The map \(b\to S\)
+induced by \(i\) is a bijection. Its represented inverse is the reversed
+graph restricted to \(S\). Thus \(i\) is isomorphic over \(a\) to the
+represented inclusion \(S\hookrightarrow a\).
+
+Let \(\top:1\to 2\) have value \(1\in E_2(2)\) at the unique element of
+its domain. For a represented \(S\subseteq a\), define \(\chi_S:a\to2\)
+to take the value \(1\) at its members and \(0\) at the other elements
+of \(a\). Its graph is a Boolean combination of tests against the fixed
+containers \(a,S\). Pulling back \(\top\) along \(\chi_S\) gives \(S\)
+up to the canonical isomorphism over \(a\). Indeed a map into \(a\)
+lifts to \(S\) exactly when its composite with \(\chi_S\) is constantly
+true, and the lift is its graph with codomain restricted. If another
+characteristic map has that pullback, testing on each point of \(a\)
+gives the same true locus. Since there are exactly two truth values it
+has the same values everywhere. This classifies all monomorphisms and
+proves the elementary-topos assertion. Complements are represented by
+the corresponding difference predicates, so the topos is Boolean. The
+represented powers supplied by the HU interface agree with comprehension
+of these subsets.
+
+\subsection{Choice and the natural numbers
+object}\label{choice-and-the-natural-numbers-object}
+
+Epimorphisms in \(\mathcal H\) are exactly the maps surjective on
+elements. Surjectivity gives right cancellation by evaluating at a
+preimage of each output. For the converse, the characteristic map of the
+represented image and the constant true map agree after composing with
+the given map. If the map is epic, these two maps agree everywhere and
+the image is the entire codomain. For a surjective \(f:a\to b\),
+represented Choice applied to the inverse relation gives a selector
+\(s:b\to a\) with \(fs=1_b\). Its pairs are HU and hereditary collection
+gives an HU graph. Hence every epimorphism splits.
+
+The added graph theorem supplies an HU label \(n\), a distinguished
+element \(z\in_2 n\) and an exact graph \(s:n\to n\). It states that for
+every HU \(X\), represented endomorphism \(f:X\to X\) and element
+\(x\in_2 X\) there is exactly one exact graph \(g:n\to X\) with \[
+g(z)=x,\qquad gs=fg.
+\] Writing \(z\) and \(x\) as points of the respective objects gives the
+categorical recursion property of a natural numbers object. The
+recursion maps are genuine arrows of \(\mathcal H\). Thus the checked
+existence of graph recursion, together with the preceding categorical
+arguments, gives \textbf{ETCS}, including Infinity and Choice. The
+repository states the operations in its graph interface. The
+identification with the ordinary ETCS axioms above is a mathematical
+derivation from that interface.
+
+\section{The ZFC construction through
+Erdős--Rado}\label{the-zfc-construction-through-erdux151srado}
+
+The HU assertion requires a model carrying the ambient category of
+categories and the HU natural numbers object together. The existing
+graph calculus already proves the categorical consequences once this
+common model is supplied. We describe the additional model construction
+in ZFC {[}4{]}, including the use of the partition theorem.
+
+\textbf{Partition hypothesis.} Set \(\delta=(\beth_\omega)^+\) and let
+\(I\) be its initial ordinal. The proposition
+\texttt{ERPartitionTheorem} says that every coloring of the \(r\)-tuples
+of \(I\) by natural numbers has an increasing homogeneous sequence of
+any prescribed finite length, for each finite \(r\). For \(r\ge1\), the
+classical bound
+\((\beth_{r-1}(\aleph_0))^+\longrightarrow(\aleph_1)^r_{\aleph_0}\)
+supplies this finite conclusion by restriction. Arity zero is immediate
+{[}5{]}. To meet finitely many color requirements together, combine
+their values as a single natural-number color and pad the smaller
+arities on a later block.
+
+\textbf{Rank seed and elementary stages.} Set \(\kappa=2^\delta\) and
+take a copy of \(V_\beta\), with \(\beta\) the initial ordinal of
+\(\kappa^+\). Relabel the chain \(\omega+j\) by \(\omega+j+1\) and use
+the vacated label \(\omega\) for the universal collection. Other labels
+read the ordinary extensions of their inverse images under this
+relabelling. The rank cofinality bound gives first representatives for
+the sets of labels of size at most \(\kappa\). Finite sets, first
+powers, and the ground arithmetic data therefore have representatives.
+Ground recursion iterates the given map on the ordinary numerals from
+the specified point. The resulting countable graph has a first
+representative, and induction on the numerals gives uniqueness. Name the
+number label, zero label and successor graph.
+
+Use \(\kappa^\delta=\kappa\) to close each stage under Skolem functions,
+small-subset representation and sampling operations. The Skolem
+functions give elementarity. Sampling retains the whole extension when
+its size is below \(\delta\) and at least \(\delta\) members otherwise.
+Thus a small stage trace is already the complete original extension and
+is stable. A unary old definition without a first representative must
+have more than \(\kappa\) ambient realizations, because smaller subsets
+have rank-bounded representatives. This supplies fresh witnesses in the
+successive stages. The stage reservoirs are elementary hulls in the
+two-sorted structures with the stage and its full external powerset.
+They contain all labels, the required definable subsets and the reserved
+arithmetic and table data. Reflection yields fixed-container separation
+and selectors. Protected assignments preserve old first extensions and
+match new definable extensions to eligible fresh labels. The injections
+in both directions use fresh witnesses and fresh nondefinable subsets,
+giving the required bijections. The mixed composition tables incoming to
+each stage are calculated from earlier reservoirs and the assignments
+before their values are placed in the new reservoir.
+
+\textbf{Translation and fixed fibers.} On assignments
+\(\mathbb Z\to I\), require strict coordinate order and equality of
+designated finite-support colors under translation. Each finite family
+of requirements is realized by a homogeneous sequence on its joint
+finite window. The finite intersection property gives an ultrafilter.
+The finitely supported part of the auxiliary ultrapower is elementary by
+choosing existential witnesses as functions of the joint finite support
+of their parameters. Translation preserves finitely supported predicates
+and acts as an automorphism. Coordinate classes are distinct and
+ordered.
+
+Two uses of fixedness matter. If every member of a reservoir code is
+fixed, the code is fixed by incidence extensionality. A code marked
+large has an injective enumeration by stage indices. Translating the
+enumeration would place the same fixed member at two distinct indices, a
+contradiction. The small-code case provides a stable first
+representative and hence the fixed-subset argument for uniform
+collection. Separately, for a finitely supported value that belongs
+almost everywhere to a countable ground fiber, an injective
+natural-number coloring of that fiber detects equality with the
+translated value. So every element of the transferred fiber is fixed,
+even when its ultrapower class is nonconstant.
+
+\textbf{From the shift to HU Infinity.} Retain the integer-indexed
+stages, named constants and translation in a countable elementary
+reduction. The aligned adjacent-stage assignments read the first and
+second memberships on one carrier. The transferred laws give the exact
+table, fixed-container comprehension and represented Choice. The
+transferred arithmetic parameters give first PA and internal
+second-order arithmetic with represented subsets. The named number label
+and every member of its transferred countable numerical fiber are fixed,
+hence uniform under the readout. The number label is transitive.
+Adjoining it to its first extension gives a transitive uniform-member
+witness for HU. The named first-language recursion theorem supplies the
+exact HU recursion graphs by equality of first and second readings. This
+establishes categorical recursion without requiring the extracted number
+domain to be externally standard.
+
+The first-two-membership sentence for the HU NNO is preserved in the
+higher finite stages and the final ultraproduct. The construction is
+set-sized throughout ZFC and needs no inaccessible or measurable
+cardinal. In particular the ordinary model argument gives the relative
+consistency of the stated membership theory with the corresponding
+finite recursion assertion, through soundness applied to that model. The
+exact Lean construction is
+
+\begin{quote}
+\texttt{hu\_feferman\_from\_ER : ERPartitionTheorem → HUFefermanModelExists}.
+\end{quote}
+
+Its conclusion combines the represented Feferman candidate, the complete
+membership-raised presheaf result and the HU graph interface on one
+carrier. The classical partition theorem is the explicit Lean premise.
+The ZFC construction described above is the mathematical justification,
+while the ETCS theorem of the preceding section interprets the graph
+interface categorically. The repository does not claim a bundled ETCS
+endpoint or a formalization of the ZFC proof of the partition theorem.
+
+\section{Agreement with the category of
+categories}\label{agreement-with-the-category-of-categories}
+
+\subsection{From internal categories to exact
+records}\label{from-internal-categories-to-exact-records}
+
+An internal category of \(\mathcal H\) consists of objects \(O,M\),
+source and target maps \(M\rightrightarrows O\), an identity map
+\(O\to M\), and a composition from the pullback of composable pairs in
+\(M\). The equations are the unit and associativity laws with the
+specified source and target. Choose the pullback whose elements are
+exactly the first pairs of composable arrows. The composition graph can
+then be recoded as the exact triples of composable arrows and their
+composite by first-pair decoding. This operation and its inverse only
+rearrange finite tuples in exact graphs, using fixed membership
+containers. The graph of triples is HU because its entries are HU and
+its label is obtained by hereditary collection.
+
+A \(\mathrm{Cat}_2\) record has precisely six fields \(O,M,s,t,e,k\),
+where the composition field \(k\) uses these triples. The pairing
+convention for the record is \[
+[O,[M,[s,[t,[e,k]]]]].
+\] Reading the internal data in these fields gives a \(\mathrm{Cat}_2\)
+object. Each categorical equation translates to the same pointwise graph
+equation. Conversely, if the fields of a \(\mathrm{Cat}_2\) record are
+HU, read its graph fields in \(\mathcal H\) and its triple field as an
+arrow from the pullback of composable pairs. The record laws make these
+genuine internal category operations. The constructions recover the
+fields and graphs exactly when using the indicated pullback and tuple
+conventions. Other pullback choices are canonically isomorphic to this
+one. The pairing facts imply that the whole category record is HU
+precisely when its six fields are HU.
+
+An internal functor is specified by its object and arrow graphs, with
+the usual four preservation laws. The encoding into \(\mathrm{Cat}_2\)
+uses these very graphs. Conversely, any represented functor between two
+HU records has maps between HU object labels and between HU arrow
+labels. Both maps are HU, and the same equations are the internal
+functor laws. Composition and identities evaluate by the same graph
+operations in both constructions. Consequently \(J\) is fully faithful.
+Fullness concerns \textbf{all represented functors between the specified
+records}.
+
+\subsection{Discrete sets and the common transformation
+calculus}\label{discrete-sets-and-the-common-transformation-calculus}
+
+For \(a\) in \(\mathcal H\), take the discrete internal category with
+object and arrow container \(a\), source, target and identities all
+given by the identity, and composition determined by the only composable
+pairs. All fields are HU. An exact graph \(f:a\to b\) gives a functor
+between discrete records with object and arrow maps both \(f\).
+Conversely any represented functor between those records is determined
+by its object map, since preservation of identities forces its arrow map
+to be the same graph. The graph of that map is HU. This proves that the
+composite \(\mathcal H\to\mathrm{Cat}_2\) is fully faithful. The
+selected product of two discrete categories is the discrete category on
+the HU product, with the same pair labels and projections.
+
+For HU records \(C,D\) and two represented functors \(F,G:C\to D\), a
+natural transformation is specified by an exact component graph on the
+object container of \(C\) with values in the arrow container of \(D\).
+Its typing and naturality are pointwise equations in the existing
+fields. Each such graph is HU by hereditary collection. Hence the
+component description gives precisely the same transformations in
+\(\mathcal H\) and over the common carrier. In the cylinder description
+\(C\times[1]\to D\), the component at \(x\) is the image of
+\((1_x,0\to1)\). The image on a mixed arrow over \(u:x\to y\) is forced
+to be \(G(u)\alpha_x=\alpha_y F(u)\) by the two factorizations of that
+arrow. Conversely these equations define the represented cylinder and
+its functor laws. Since the finite interval and the product fields for
+HU \(C\) are HU, the resulting cylinder uses HU graph maps whenever
+\(D\) is HU. Identity, vertical composition and whiskering are
+calculated by the same component equations.
+
+Thus the two-category approach also has a precise two-dimensional
+comparison. After adjoining represented natural transformations as
+2-cells, the comparison is fully faithful on the hom categories of HU
+records. The category \(\mathrm{Cat}_2\) itself has functors as arrows.
+The 2-cell comparison uses its represented transformation calculus.
+
+\subsection{What the ambient category sees of
+ETCS}\label{what-the-ambient-category-sees-of-etcs}
+
+The discrete embedding carries each HU set, function and point to its
+discrete record, functor and selection from the terminal category. It
+identifies HU products and equalizers with the corresponding discrete
+constructions. Indeed a functor to a discrete category is determined by
+an object map constant along each arrow, so the product and equalizer
+conditions can be tested on these same object values even for an ambient
+source. The next section proves the stronger ambient preservation
+statement for exponentials of all HU internal categories.
+
+The HU truth map and characteristic maps give the same classifier
+diagrams on the discrete HU subcategory. Likewise a represented section
+of an HU surjection becomes a section of its discrete functor, with the
+same splitting equation. Finally the HU number object, zero and
+successor give discrete functors, and every HU recursion diagram is read
+as the same diagram of discrete functors. The uniqueness of recursion
+there follows from full faithfulness. These statements identify the
+operations and equations seen by the ambient category on discrete HU
+data. They do not identify the discrete truth object with a subobject
+classifier for the whole category of categories, nor assert arbitrary
+ambient recursion from the HU axiom.
+
+\subsection{The scope of the
+agreement}\label{the-scope-of-the-agreement}
+
+HU closure does not restrict the full object collection of
+\(\mathrm{Cat}_2\). For every carrier label \(x\), there is a grade-two
+one-object category with \(x\) as its sole object and sole arrow. Its
+six fields are represented by finite predicates in the common carrier.
+If every \(\mathrm{Cat}_2\) object record were HU, projection from these
+records and HU membership closure would make each \(x\) HU. This is
+impossible. If all labels were uniform, comprehension at level two of
+\(x\notin_1 x\) would contradict uniformity at its representing label.
+In particular the exact object field of the self-containing
+\(\mathrm{Cat}_2\) record cannot itself be HU, and neither can the whole
+record.
+
+There is also no grade-two label whose extension is exactly all HU
+objects. If \(u\) had this extension, fixed-container comprehension
+would give the label \(d\) defined by \(x\in_2u\) and \(x\notin_1x\).
+Every second member of \(d\) is HU, so \(d\) is HU and belongs to \(u\).
+Uniformity of \(d\) then turns evaluation at \(d\) into a contradiction.
+The ETCS operations therefore have their own categorical interpretation
+even though the same membership structure supports an exact category of
+all category codes. Internally large here means collections represented
+in the common membership structure with no requirement that they belong
+to HU. It makes no claim about collecting all external categories of
+ZFC.
+
+\section{What the agreement buys}\label{what-the-agreement-buys}
+
+The distinction raised in the NF comparison is between collecting a
+functor category and representing its evaluation and currying. Power
+sets and presheaf categories can be compared as operations on
+represented collections. Exponentiation asks in addition whether the
+resulting object has a universal property among represented maps. These
+tests have different answers in MLEST. The table uses ``grade two'' for
+constructions on exact second-membership graphs.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Inputs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Functor category
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evaluation and currying
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(C,D\) internal to HU & The HU computation agrees with \([C,D]_2\) & At
+grade two, even for arbitrary grade-two parameter categories \\
+Arbitrary represented \(C,D\) & \([C,D]_2\) is an object of
+\(\mathrm{Cat}_2\) & Grade-two evaluation can fail. The graphs can be
+read at higher grades \\
+Discrete universal domain and discrete two-point codomain & Contains all
+grade-two characteristic functors & A diagonal rules out a grade-two
+exponential. A higher grade can add new functors \\
+\end{longtable}
+
+\subsection{Exponentials for HU inputs, tested against large
+parameters}\label{exponentials-for-hu-inputs-tested-against-large-parameters}
+
+Let \(C,D\) have HU fields. The functor and transformation objects of
+the HU functor category agree with the represented ambient ones by the
+graph comparison in the preceding section. This agreement also gives HU
+collections and HU structure maps. Use the ambient grade-two functor
+category supplied by the cylinder construction. Its object labels are
+functor records, and both their endpoint category codes and their graph
+fields are HU. A cylinder arrow \(C\times[1]\to D\) has HU endpoints and
+HU graph fields for the same reason. Thus all its functor and cylinder
+labels are HU. Hereditary collection makes their grade-two collections
+HU, and exact source, target, identity and composition graphs are HU
+because their tuples have HU coordinates. Reading cylinders by their
+components gives the isomorphism with the internal category of functors
+and natural transformations. It is canonical for the stated codes, up to
+the choice of the product and transformation presentation. Write \(K\)
+for the ambient functor category in this presentation.
+
+There is a represented evaluation functor \[
+\operatorname{ev}:K\times C\longrightarrow D.
+\] On objects it sends \((F,c)\) to \(F(c)\). On an arrow
+\((\alpha:F\Rightarrow G,u:c\to c')\) it sends the pair to
+\(G(u)\alpha_c=\alpha_{c'}F(u)\). These are compositions in \(D\). The
+defining predicates decode a varying functor record or cylinder record
+and then read its graph fields at \textbf{first membership}. This is
+valid since all those fields are HU. Every second-membership test in the
+expression uses a fixed container, such as the object or arrow container
+of the product or a field of \(D\). Hence the evaluation graphs are
+representable at grade two. For composable \((\alpha,u),(\beta,v)\), the
+naturality of \(\beta\) moves its component past \(G(u)\) and gives \[
+H(v)\beta_{c'}G(u)\alpha_c
+   =H(v)H(u)\beta_c\alpha_c
+   =H(vu)(\beta\alpha)_c .
+\] The identities are preserved by the identity components of identity
+transformations.
+
+Now let \(X\) be \textbf{any} object of \(\mathrm{Cat}_2\) and let
+\(P:X\times C\to D\) be represented. At a fixed \(x\) form the functor
+\(P_x=P(x,-)\) by restriction to \(\{x\}\times C\). This is represented
+by slicing the fixed graphs of \(P\). At an arrow \(h:x\to x'\) form the
+transformation \(P_h\) with component \(P(h,1_c)\) at \(c\). The two
+factorizations of \((h,u)\) give its naturality. It has a cylinder graph
+from the component formula in the preceding section. Although \(X\) need
+not be HU, each slice has HU graph fields, because its domain and
+codomain fields are HU. The equations deciding whether a candidate
+record is precisely the slice or the specified cylinder can therefore
+read its graph fields at first membership. They read \(P\) and the
+domain and codomain fields at fixed containers. Quantifying over label
+coordinates poses no difficulty under fixed-container comprehension.
+This gives exact grade-two graphs for \(x\mapsto P_x\) and
+\(h\mapsto P_h\). On arrows, preservation of identity and composition
+follows by evaluating at each \(c\), using \(P(1_x,1_c)\) and
+\(P(h'h,1_c)\).
+
+Evaluation of the transpose recovers \(P\). For \((h,u)\) this is the
+factorization of \((h,u)\) through \((h,1_c)\) and \((1_{x'},u)\).
+Conversely evaluation at \((x,c)\) and \((1_x,u)\) determines each
+functor slice, and evaluation at \((h,1_c)\) determines every
+transformation component. Thus the transpose is unique. Precomposition
+by a represented \(X'\to X\) commutes with taking these slices.
+Precomposition in \(C\) and postcomposition in \(D\) act by composition
+on functors and by restriction or application on components,
+respectively. The same evaluation formulas verify these identities on
+every input. In particular \[
+\operatorname{Hom}_{\mathrm{Cat}_2}(X,K)
+   \cong \operatorname{Hom}_{\mathrm{Cat}_2}(X\times C,D)
+\] naturally in the ambient parameter \(X\). This proves that the
+inclusion preserves the exponential of the two HU inputs in the ordinary
+categorical sense. It is stronger than agreement merely on represented
+functors between the given records.
+
+For a finite example, take \(C=D=[1]\), with its sole nonidentity arrow
+\(0\to1\). The three monotone endomorphisms are the constant zero, the
+identity, and the constant one, in this order. Their functor category is
+the three-element chain. Evaluation sends a monotone endomorphism and a
+point of \([1]\) to its value there, and the component formula above
+gives the arrows. A represented functor \(X\times[1]\to[1]\) on any
+ambient \(X\) selects one of these three monotone maps at each object,
+and selects the corresponding ordered comparison at each arrow. This
+works even when the object and arrow containers of \(X\) do not belong
+to HU.
+
+\subsection{A universal discrete
+counterexample}\label{a-universal-discrete-counterexample}
+
+Let \(V\) be the grade-two universal label. Put \(C=\mathrm{Disc}(V)\)
+and \(D=\mathrm{Disc}(2)\). Every represented subset
+\(S\subseteq E_2(V)\) has a characteristic functor \(C\to D\) by
+fixed-container comprehension. The grade-two functor category exists,
+and its objects include all these characteristic functors. Suppose any
+grade-two exponential \(P\) for \((C,D)\) exists. Its evaluation graph,
+read at a fixed container, defines the predicate \(E(p,x)\) saying that
+evaluating the object \(p\) at \(x\) gives the true point. Transposition
+with parameter \(1\) ensures that every characteristic functor of a
+represented subset is evaluated at some point of \(P\). Form the
+represented subset of all labels \(x\) such that \(E(x,x)\) is false. It
+needs no test of membership in a varying container. Let \(p\) be a point
+naming its characteristic functor. The evaluation equation implies
+\(E(p,p)\leftrightarrow\neg E(p,p)\). This contradiction applies to any
+candidate exponential and in particular to the functor category with its
+intended evaluator.
+
+Grade three can read varying grade-two fields directly. The same object
+and arrow evaluation formulas then give finite-grade represented graphs
+on the lifted stage-two data. This assertion concerns their
+representation at a higher grade. It does not give a grade-two
+exponential, nor a uniform exponential for all grades. To see that a
+higher grade can change the functor category, represent at grade three
+the subset defined by \(x\notin_2 x\) of the universal domain. No
+grade-two label has that extension, by evaluation at such a label
+itself. Its characteristic functor gives a new graph value at grade
+three. Because the codomain is discrete, natural isomorphism between two
+such functors requires pointwise equality. The comparison across grades
+therefore misses an isomorphism class in this example. The comparison
+for HU input categories above is between their internal computation and
+the ambient computation \textbf{at grade two}.
+
+\subsection{Powers and repeated presheaf
+formation}\label{powers-and-repeated-presheaf-formation}
+
+There is a separate closure phenomenon, closer to the question about NF
+and repeated presheaf formation. Work with the fixed object and functor
+containers of the exact \(\mathrm{Cat}_2\). For each grade-two set label
+\(a\), write \(D(a)\) for its canonical discrete record. The family of
+these records has a grade-two represented object container. Here a test
+using fixed containers is essential. Test a candidate in the fixed
+\(\mathrm{Cat}_2\) object container for equal object and arrow labels
+and a common source, target and identity graph \(d\). Then test for a
+functor with object and arrow graphs both \(d\) into the fixed \(D(V)\),
+using the fixed functor container. The category laws imply \(d^2=1\).
+The identity-preservation equation for the functor into \(D(V)\) implies
+\(d^2=d\). Thus \(d=1\) on the candidate's object labels, and
+composition is forced to be the discrete composition. Conversely every
+canonical discrete record passes these tests. Record decoding is
+first-language, and all grade-two container tests in the filter are
+fixed. Restricting \(\mathrm{Cat}_2\) to this represented object filter
+gives the full category \(\mathrm{Set}_2\) of the discrete
+presentations. Its arrows are exactly represented functions. The full
+inclusion of HU into represented sets and its discrete-category
+embedding are thus different descriptions of the same map data.
+
+For a fixed label \(a\), a grade-two subset label \(b\) of \(a\) is
+detected by the existence of the functor \(D(b)\to D(a)\) whose object
+and arrow graphs are both the identity graph of \(D(b)\), regarded as an
+inclusion. This is another test in the fixed functor container. It
+represents at grade two the collection of all grade-two subset labels of
+\(a\). For each represented \(C\), the usual represented opposite
+construction and the level-two functor-category theorem give the
+presheaf category \[
+[C^{\mathrm{op}},\mathrm{Set}_2]_2
+\] as another object of \(\mathrm{Cat}_2\). The construction can then be
+repeated at grade two, even starting with the code for
+\(\mathrm{Cat}_2\) itself. Its presheaves are the represented functors
+into this coded category of sets. This closure is the precise analogy
+with repeated power collection. It does not assert a single same-grade
+evaluator for arbitrary inputs. Ordinary Yoneda on represented graph
+values is supplied by the earlier finite-grade theory {[}3{]}, with the
+representation bounds stated there.
+
+\section{Set--category coherence and the
+SPE}\label{setcategory-coherence-and-the-spe}
+
+\subsection{The analogy and its size
+obstruction}\label{the-analogy-and-its-size-obstruction}
+
+Here \emph{set--category coherence} means that corresponding ways of
+forming new objects on the set and category sides can be carried out in
+compatible size and representation regimes. Adam Lewicki's observation
+concerns a specific pair of operations. On the set side form the
+powerset \(\mathcal P(X)\). On the category side form the category
+\(\operatorname{Psh}(C)=[C^{\mathrm{op}},\mathrm{Set}]\) of set-valued
+presheaves and natural transformations. A subset chooses a truth value
+at each element. A presheaf assigns a set to each object and compatible
+restriction maps to the arrows. Power formation gives a set of subsets,
+and presheaf formation gives a category of diagrams. The interaction has
+a literal special case, in addition to this analogy.
+
+Regard \(X\) as a discrete category. The terminal presheaf assigns a
+singleton at each \(x\). A subobject of it assigns either the empty set
+or a singleton at each \(x\), up to the unique isomorphism over the
+terminal presheaf. There are no nonidentity restrictions to impose. Thus
+the subobjects of the terminal presheaf, ordered by inclusion, form
+exactly the powerset order of \(X\). Moreover the representable at \(x\)
+takes a singleton value at \(x\) and an empty value everywhere else. Its
+subobject corresponds to \(\{x\}\). In this sense the singleton
+assignment on sets is the discrete instance of the Yoneda construction.
+The full presheaf category goes further by allowing arbitrary set values
+and, for a nondiscrete \(C\), nontrivial restriction maps.
+
+The closure question is whether both operations can be repeated in a
+common setting. In ordinary ZFC the power set axiom keeps
+\(\mathcal P(X)\) a set for every set \(X\). In contrast, take the
+terminal category \(\mathbf 1\), which has just one object and one
+arrow. A presheaf on \(\mathbf 1\) is a set, and a map between such
+presheaves is a function. Hence \[
+\operatorname{Psh}(\mathbf 1)\simeq\mathrm{Set}.
+\] Under the convention that a small category has sets of objects and
+arrows, the output has already left the small categories. In fact there
+is no set of representatives for its isomorphism classes, since those
+classes range over all cardinalities. This is where the powerset and
+presheaf analogies cease to give parallel closure statements under the
+usual size convention. Yoneda itself still holds, and small functor
+categories \([C,D]\) with both \(C\) and \(D\) small are still small.
+The size change occurs here because the presheaf construction uses the
+category of all sets as its target.
+
+\subsection{What a mitigation must
+provide}\label{what-a-mitigation-must-provide}
+
+One conventional remedy fixes a Grothendieck universe \(\mathcal U\),
+uses \(\mathcal U\)-small sets as values, and treats the resulting
+presheaf category in a larger universe. This makes the size accounting
+precise and preserves the ordinary categorical universal properties. At
+the fixed \(\mathcal U\) cutoff the example still gives
+\(\operatorname{Psh}_{\mathcal U}(\mathbf 1)\simeq\mathrm{Set}_{\mathcal U}\),
+a category larger than the \(\mathcal U\)-small categories. A different
+remedy is to restrict the class of allowed values or diagrams. That can
+give closure for the restricted construction, with a corresponding
+restriction on the presheaves considered.
+
+The two approaches compared here instead seek a represented category of
+sets in a setting where the relevant represented category constructions
+can be carried out internally. Two tests then need to be distinguished.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Closure of collections.} Can the theory collect the
+  represented subsets of a represented set and collect the represented
+  presheaves and their transformations, with the outputs still eligible
+  for the next application?
+\item
+  \textbf{Compatibility of universal properties.} Can it represent the
+  maps that read the elements of these collections, such as evaluation?
+  If there is an ordinary topos inside a broader represented setting,
+  does its functor category calculation give the same data and the same
+  evaluation and currying equations when tested in that larger setting?
+\end{enumerate}
+
+The first is a test about objects representing collections. The second
+is a test about diagrams and their universal properties. Both tests are
+needed to state precisely what the comparison establishes.
+
+\subsection{The stratified mitigation in
+NF}\label{the-stratified-mitigation-in-nf}
+
+Forster, Lewicki and Vidrine's Stratified Pseudo-Elephant works with NF
+sets, including the universal set. Stratification governs which formulas
+give sets. The full NF category of sets admits an internal presentation
+in their analysis, with a distinction between internal presentations and
+their externalizations. This provides the setting for the coherence
+observation about powers and represented presheaves. In the stratified
+setting a type shift can remain an operation on represented sets. The
+singleton functor \(T\) gives categorical form to that shift, by taking
+a set to its singleton copy and acting on functions between those
+copies.
+
+This matters to the second test. Their relative evaluation has the form
+\(T(A)\times(A\Rightarrow B)\to T(B)\). It sends a singleton input and a
+function to the singleton of its value. Proposition 12 gives the natural
+correspondence
+\(\operatorname{Hom}(T(A)\times X,T(B))\cong\operatorname{Hom}(X,A\Rightarrow B)\).
+Both the shifted input and the shifted output are part of the property.
+The stratified Yoneda theorem for internal categories has the analogous
+feature. In the covariant convention of their theorem, a transformation
+out of the represented hom functor is identified with an element in
+\(T(P(c))\). On strongly Cantorian sets the singleton assignment is
+itself represented by an isomorphism with the singleton copy. The shift
+can then be absorbed on that part, which supports an ordinary topos. The
+paper also studies small maps using strongly Cantorian fibers. Its
+account shows how closure and type-shifted universal properties can
+coexist without identifying them with ordinary cartesian closure of the
+full NF set category {[}6{]}.
+
+\subsection{The membership-level mitigation in
+MLEST}\label{the-membership-level-mitigation-in-mlest}
+
+The first test is met by the construction of \(\mathrm{Set}_2\) and the
+closure of \(\mathrm{Cat}_2\) proved above. The exact category of
+categories contains the discrete presentations of all grade-two sets as
+a represented full subcategory. A fixed functor container then lets us
+collect the grade-two subsets of a represented set. The level-two
+functor-category theorem lets us also collect the grade-two presheaves
+on a represented \(C\), with their transformations, as
+\([C^{\mathrm{op}},\mathrm{Set}_2]_2\). Both outputs are eligible for a
+further application at the same grade. This is the exact power--presheaf
+parallel in this model. Its scope is represented subsets and presheaves.
+
+For the second test the ordinary topos is \(\mathcal H\), the HU--ETCS
+category. It is full in \(\mathrm{Set}_2\), and its internal categories
+give a full subcategory of \(\mathrm{Cat}_2\). Between two HU category
+records the ambient functor graphs and transformation components are
+already HU. Their second-membership readings agree with their
+first-membership readings. Thus the ambient and HU functor categories
+agree, and evaluating their varying graph labels can use first
+membership. This makes evaluation and natural currying representable at
+grade two even with an ambient parameter category outside HU. The
+walking-arrow example exhibits the agreement on an actual exponential.
+
+For arbitrary input categories, the grade-two functor category still
+exists. Reading its varying second-membership fields can require passage
+to grade three. The universal discrete counterexample proves that this
+difference can be necessary. It also shows that passing to a higher
+grade can add new functors up to natural isomorphism. The earlier
+finite-grade Yoneda correspondence similarly separates representation of
+a graph from its readout. The readout is the original fiber value
+\(P(c)\), with explicit grade bounds for the representing graph.
+
+The mitigations can therefore be compared on both tests. SPE gives a
+stratified treatment of the large NF setting and a singleton-shifted
+account of the relevant relative properties. MLEST gives same-grade
+closure of the represented collections and ordinary evaluation and
+currying on HU inputs, together with bounded higher-grade readouts in
+the wider setting. On the specific Feferman-style questions discussed
+here, MLEST additionally supplies a graph-based ETCS interpretation with
+Choice and an NNO and general represented Freyd and pointwise left and
+right Kan constructions under the hypotheses stated earlier. The SPE
+article gives specific adjunctions and relative constructions, and its
+strongly Cantorian small-map theory treats a separate question. This is
+a comparison of the results on the specified constructions. No
+interpretation or general comparison of formal strength is asserted.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  S. Feferman. Foundations of unlimited category theory. What remains to
+  be done. \emph{The Review of Symbolic Logic} 6(1), 6--15, 2013.
+  \url{https://doi.org/10.1017/S1755020312000111}.
+\item
+  F. W. Lawvere. An elementary theory of the category of sets.
+  \emph{Proceedings of the National Academy of Sciences} 52(6),
+  1506--1511, 1964. \url{https://doi.org/10.1073/pnas.52.6.1506}.
+\item
+  Z. Al-Johar. \emph{A membership-raised reformulation of Feferman's
+  programme}. Companion manuscript and frozen MLEST development, 2026.
+\item
+  Z. Al-Johar. \emph{MLEST HU--Erdős--Rado verification replay}.
+  Companion Lean source, especially
+  \texttt{MLEST/HUInfinity/Hereditary.lean}, \texttt{Operations.lean},
+  \texttt{NNO.lean}, \texttt{Endpoint.lean}, and \texttt{ERFinal.lean},
+  2026.
+\item
+  P. Erdős and R. Rado. A partition calculus in set theory.
+  \emph{Bulletin of the American Mathematical Society} 62(5), 427--489,
+  1956. \url{https://www.renyi.hu/~p_erdos/1956-02.pdf}.
+\item
+  T. Forster, A. Lewicki, and A. Vidrine. \emph{Category Theory with
+  Stratified Set Theory}. arXiv:1911.04704v2, 2019.
+  \url{https://arxiv.org/abs/1911.04704}.
+\item
+  M. Ernst. The prospects of unlimited category theory. Doing what
+  remains to be done. \emph{The Review of Symbolic Logic} 8(2),
+  306--327, 2015. \url{https://doi.org/10.1017/S1755020314000495}.
+\end{enumerate}
+
+\end{document}
