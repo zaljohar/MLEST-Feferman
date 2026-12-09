@@ -1,0 +1,13 @@
+id	check	status	evidence
+L1	Independent Comparator	PASS	Sandboxed Comparator accepted both theorem statements and the solution kernel check
+L2	Fresh Lean kernel build and trust-zero audit	PASS	14 fresh modules, 30 axiom reports
+L3	Paranoid replay	PASS	leanchecker-paranoid exited successfully
+L4	Four external proof checkers	PASS	All four accepted; NanoDa reported one axiom pretty-printing error and no typechecker errors
+L5	Pinned source integrity and exact export repeat	PASS	Checked sources and byte-identical proof exports
+S1	Syntax and language fidelity	PASS	Endpoint-specific Lean semantic audit
+S2	Definitions and theorem-statement fidelity	PASS	Endpoint-specific Lean semantic audit
+S3	Axiom and schema fidelity	PASS	Endpoint-specific Lean semantic audit
+S4	Simultaneous model construction	PASS	Endpoint-specific Lean semantic audit
+S5	Induction and arithmetic interpretations	PASS	Endpoint-specific Lean semantic audit
+S6	Dependency and assumption audit	PASS	Endpoint-specific Lean semantic audit
+S7	Soundness and final endpoint correspondence	PASS	Endpoint-specific Lean semantic audit

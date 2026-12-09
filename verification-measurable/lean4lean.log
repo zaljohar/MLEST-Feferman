@@ -1,0 +1,6 @@
+[anonymous]:inductDecl [MLEST.HUInfinity.ER.ArithmeticLaws]: lean4lean took 5001
+[anonymous]:thmDecl MLEST.HUInfinity.Sheafification.hu_exponential_presheaf: lean4lean took 1423
+[anonymous]:thmDecl MLEST.Reference.MixedTableSyntax.tableQuery_correct: lean4lean took 7233
+[anonymous]:thmDecl MLEST.HUInfinity.LargeArrayData.assign_tag_view: lean4lean took 1002
+[anonymous]:thmDecl MLEST.HUInfinity.LargeArrayData.arithmeticNames_coherent: lean4lean took 38015
+checked 16279 declarations

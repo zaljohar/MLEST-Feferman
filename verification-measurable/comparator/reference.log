@@ -1,0 +1,43 @@
+/workspace/work/hu-lock-audit/comparator/HUMeasurableReference.lean:24:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/hu-lock-audit/comparator/HUMeasurableReference.lean:64:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/hu-lock-audit/comparator/HUMeasurableReference.lean:66:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/hu-lock-audit/comparator/HUMeasurableReference.lean:116:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/hu-lock-audit/comparator/HUMeasurableReference.lean:117:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+e23a8d0f7d9bc7873374f2451b8111fe45e9cf308f8b560af946eb4cf8f50fbc  /workspace/work/hu-lock-audit/comparator/HUMeasurableReference.lean
+1541c427429171543323977b77f2137eae8587edd792626c755d2e4e44f88888  /workspace/work/hu-lock-audit/comparator/config.json
+d7e89f05accbc8842c7dc1b2a40bac07a988ea4454dee5df1940b60658444d5d  /workspace/work/hu-lock-audit/comparator/reference.ndjson

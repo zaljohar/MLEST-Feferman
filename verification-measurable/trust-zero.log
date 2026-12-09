@@ -1,0 +1,327 @@
+
+Checking HUMeasurableCylinder
+'MLEST.HUInfinity.MeasurableCylinder.exists_ordered_ultrafilter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.MeasurableCylinder.fixed_cylinder_is_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.MeasurableCylinder.measurable_ordinal_tails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Checking HUMeasurableHull
+/workspace/work/HUMeasurableHull.lean:453:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MLEST.HUInfinity.MeasurableHull.translate_fixed_iff_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.MeasurableHull.small_ground_range_is_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.MeasurableHull.small_ground_fiber_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.MeasurableHull.large_ground_fiber_has_moved_member' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.MeasurableHull.measurable_elementary_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking HUMeasurableRegular
+'MLEST.HUInfinity.MeasurableCylinder.regular_of_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking HUMarkedReduction
+/workspace/work/HUMarkedReduction.lean:18:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/workspace/work/HUMarkedReduction.lean:18:28: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [shiftMarked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/work/HUMarkedReduction.lean:27:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUMarkedReduction.lean:37:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUMarkedReduction.lean:38:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUMarkedReduction.lean:49:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MLEST.Reference.CountableShiftReduction.marked_schema_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking HUMeasurableDiagram
+/workspace/work/HUMeasurableDiagram.lean:42:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUMeasurableDiagram.lean:43:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUMeasurableDiagram.lean:52:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MLEST.HUInfinity.MeasurableHull.measurable_countable_diagram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Checking HUStageInterpretation
+'MLEST.HUInfinity.ER.CountableDiagram.frame_hu_iff_marked_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.markedStageHUFormula_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Checking HUMeasurableGroundFibers
+/workspace/work/HUMeasurableGroundFibers.lean:487:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MLEST.HUInfinity.LargeArrayData.small_label_members_are_ground' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.large_label_has_moved_upper_member' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.fullStageHU_ground_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.fullStageHU_iff_hereditarily_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.fullHU_collect_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.fullHU_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.fullHU_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.measurable_array_fullHU_schemes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Checking HUReplacementSyntax
+'MLEST.HUInfinity.ReplacementSyntax.guardedClosure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking HUBoundedReplacement
+'MLEST.HUInfinity.hu_bounded_replacement_iff_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_full_replacement_implies_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.shift_both_schemes_of_functional_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking HUReplacementTransfer
+/workspace/work/HUReplacementTransfer.lean:76:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUReplacementTransfer.lean:77:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUReplacementTransfer.lean:81:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUReplacementTransfer.lean:115:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+
+Checking HUAdditionalLawsAssembly
+/workspace/work/HUAdditionalLawsAssembly.lean:20:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUAdditionalLawsAssembly.lean:21:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUAdditionalLawsAssembly.lean:53:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUAdditionalLawsAssembly.lean:54:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUAdditionalLawsAssembly.lean:56:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MLEST.Feferman.unlimited_preserving_twoLevel_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking HUReplacementAssembly
+/workspace/work/HUReplacementAssembly.lean:74:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUReplacementAssembly.lean:88:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUReplacementAssembly.lean:91:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+
+Checking HUMeasurableEndpoint
+/workspace/work/HUMeasurableEndpoint.lean:25:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUMeasurableEndpoint.lean:84:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUMeasurableEndpoint.lean:85:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MLEST.HUInfinity.hu_feferman_from_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_sheaf_model_from_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking HUMeasurableFullEndpoint
+/workspace/work/HUMeasurableFullEndpoint.lean:24:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUMeasurableFullEndpoint.lean:64:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUMeasurableFullEndpoint.lean:66:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUMeasurableFullEndpoint.lean:102:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/HUMeasurableFullEndpoint.lean:103:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MLEST.HUInfinity.hu_two_level_with_replacement_of_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_sheaf_separation_replacement_from_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

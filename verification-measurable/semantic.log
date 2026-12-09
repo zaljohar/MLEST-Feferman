@@ -1,0 +1,47 @@
+S1 Syntax and language fidelity
+'MLEST.HUInfinity.ReplacementSyntax.guardedClosure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ER.CountableDiagram.markedStageHUFormula_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+S2 Definitions and theorem-statement fidelity
+S3 Axiom and schema fidelity
+'MLEST.HUInfinity.MeasurableCylinder.regular_of_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.LargeArrayData.measurable_array_fullHU_schemes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.Reference.CountableShiftReduction.marked_schema_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ReplacementAssembly.replacementLaws_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.ReplacementAssembly.unlimited_with_hu_replacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+S4 Simultaneous model construction
+'MLEST.HUInfinity.MeasurableHull.measurable_countable_diagram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+S5 Induction and arithmetic interpretations
+'MLEST.HUInfinity.ER.CountableDiagram.frame_hasHUNNO' depends on axioms: [propext, Classical.choice, Quot.sound]
+S6 Dependency and assumption audit
+'MLEST.HUInfinity.hu_two_level_with_replacement_of_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.hu_sheaf_separation_replacement_from_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+S7 Soundness and final endpoint correspondence
+/workspace/work/hu-lock-audit/AuditHUMeasurable.lean:66:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/work/hu-lock-audit/AuditHUMeasurable.lean:67:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MLEST.HUInfinity.MeasurableReview.reference_consistent_from_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

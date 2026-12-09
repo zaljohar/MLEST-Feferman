@@ -1,0 +1,14 @@
+{
+  "challenge_module": "HUMeasurableReference",
+  "solution_module": "HUMeasurableFullEndpoint",
+  "theorem_names": [
+    "MLEST.HUInfinity.hu_two_level_with_replacement_of_measure",
+    "MLEST.HUInfinity.hu_sheaf_separation_replacement_from_measurable"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
