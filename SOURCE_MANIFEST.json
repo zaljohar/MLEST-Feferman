@@ -1,0 +1,229 @@
+{
+  "title": "Complete represented HU sheafification and elementary topos",
+  "date": "2026-12-09",
+  "package_kind": "additive overlay for supplied MLEST-Feferman-HU",
+  "entrypoint": "MLEST.HUInfinity.SheafTopos",
+  "lean_version": "4.36.0",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lean_module_count": 37,
+  "audited_declaration_count": 26,
+  "manifest_self_excluded": true,
+  "files": [
+    {
+      "path": "HU_SHEAFIFICATION_PROOF.md",
+      "bytes": 52556,
+      "sha256": "1fcaabca65ba9aa0468343ce1cac1c4e595cb9c2e83dca06e6ef831ac30fdb88"
+    },
+    {
+      "path": "HU_SHEAFIFICATION_STATUS.md",
+      "bytes": 12724,
+      "sha256": "32151495037c7bde4a1eceb3f1773b318d75995cce1a62ef6b89b04db7be6443"
+    },
+    {
+      "path": "MLEST/HUInfinity/PresheafHUBridge.lean",
+      "bytes": 5022,
+      "sha256": "8ee9abbefd4628beac813216dbf98da0d423e11d619151352bee5feb2af5293b"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafAdjunction.lean",
+      "bytes": 5300,
+      "sha256": "39db9674db7d0b4de492bdd88b0dd36e70ffc2850544a723d8f8efcc8555df09"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafCartesianClosed.lean",
+      "bytes": 2874,
+      "sha256": "f9b86934a41ead19ab18577e83ab76b5e508e318ce295c10d02ebabcc563d803"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafCategories.lean",
+      "bytes": 6810,
+      "sha256": "98823ed4a2776b68b5c5f58c07df9c715760c7c19ba9f6b2a00c62fbefb0d4c9"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafCharacteristic.lean",
+      "bytes": 11346,
+      "sha256": "d1cbcb9c7ac2a38df6c8a9152b300755ef48659fcc8693bfdc358210e837dc79"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafClassifier.lean",
+      "bytes": 9059,
+      "sha256": "01b3445b3d958decf89601bc450860ca7153c737d74606485b4ff5ad34e3af8a"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafClosedSieves.lean",
+      "bytes": 8599,
+      "sha256": "f6b9ef629a3bedce868c3e27e3fb91065255283f0ae00a9d4b38452b5e969227"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafClosedStructure.lean",
+      "bytes": 985,
+      "sha256": "9be323fa0d8515488dae9281a2104e81196ae6bfc898501ee6c943fb1b159eba"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafComposition.lean",
+      "bytes": 3035,
+      "sha256": "360d87b46cd633e2256fc541c95695c4d803366328b5a3b404eaa3ab09c56bdf"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafEvaluation.lean",
+      "bytes": 7944,
+      "sha256": "0d5fd807234e9f727d4e487f820253d39165395cd55c18204385a3fbe9e8d204"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafExponentials.lean",
+      "bytes": 22125,
+      "sha256": "bc9f816c1835ee901c29922a9ff70f4a9bc2b0244e6ccbb4234b68237dd26610"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafFiber.lean",
+      "bytes": 4312,
+      "sha256": "613042bb4ceb9b12cb5b2b358883fd82530c65b5f35bcd21aeb6b845e5724c95"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafFiniteLimits.lean",
+      "bytes": 9653,
+      "sha256": "ed6d55f7ee15a53048c04fd5a5699b625de2cd9b813ec8eaf8764fc765fb7d76"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafLeftExact.lean",
+      "bytes": 3312,
+      "sha256": "a3feed4e6b96609db461586f15865e4d7de3c9857edcd95d5f60fca25cf46b73"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafLimitData.lean",
+      "bytes": 6764,
+      "sha256": "244bf890eb2dea69d8af420354f05a00835dadd5d05aa11e9f4bb8caefbd2e98"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafMatching.lean",
+      "bytes": 9561,
+      "sha256": "6caa9ebf9922eb947a14643e4a0c2041e73584cbdf75bd3e9212f6d9611c1639"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafMorphisms.lean",
+      "bytes": 6743,
+      "sha256": "1150c2c3b56f07cb814afbb26fbcabd682007adf6f6334467467ee4730e480a6"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafOmega.lean",
+      "bytes": 8998,
+      "sha256": "b51a5f60ed2d251791c50dd031298df832e87b412ab01e73d8d4831061d22de4"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafPlusFunctor.lean",
+      "bytes": 10624,
+      "sha256": "5f618399c133d633e5afadf10b1d6136dbf06d41d65795f94fe6f80f98520eae"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafPlusGluing.lean",
+      "bytes": 12725,
+      "sha256": "ac7578668888186218e4756282ed1da0d30efa7b915eb178f49fab3e7b12631a"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafPlusLeftExact.lean",
+      "bytes": 17159,
+      "sha256": "2720a6d39d1293043b01c6654bc07b11f2046d67d624f52a8b1c27c6f44bdf8a"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafPlusMaps.lean",
+      "bytes": 20450,
+      "sha256": "a1ceba38ef6a1547c473aa9a4a9cc746707137019ef10d83a53339bbef665992"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafPlusPresheaf.lean",
+      "bytes": 10650,
+      "sha256": "2dcc2e158107b5005de8a3df64286ba4bac9d697d202d3723eb58be0bf81b722"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafPlusQuotient.lean",
+      "bytes": 10740,
+      "sha256": "8f285f61db5c393480e8e537ba9ede6b696d67a604473a6c844852bfe9fc190a"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafPlusSeparation.lean",
+      "bytes": 9408,
+      "sha256": "099c3c8f366dba623274b6a249afb034c28f0c87b15e434d4d720c9a63ba954c"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafPlusUnit.lean",
+      "bytes": 10261,
+      "sha256": "e2f457ca33a2ba60eafe94f50f1044ce60b2e92958d9d903a002808f983a764f"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafPlusUniversal.lean",
+      "bytes": 11376,
+      "sha256": "51a953fb29a80f59141f2a205d95249d81a2deaefe241185b9255e24332bef44"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafPointwise.lean",
+      "bytes": 6561,
+      "sha256": "478c128cb88e3a986e12a600a52db342f8b23baea10ecd616672f0e212eeb1a3"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafPointwiseLimits.lean",
+      "bytes": 7860,
+      "sha256": "aa469d3d4b726b0ee99cd8832b6fcdae4b12fc5418571b172ac86584b25947a5"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafPullbackFibers.lean",
+      "bytes": 7499,
+      "sha256": "a5278044ba05b11c2629998feb2f70b722489cbd68ce1d7599e512965715f07c"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafQuotients.lean",
+      "bytes": 12002,
+      "sha256": "f753f4b518e39c4f1165552c9d319d87a212ca2998bb37ec3fd65726bc0eea73"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafRestrictions.lean",
+      "bytes": 15283,
+      "sha256": "ac1a7c3ad9c22a5454d0d3c95c34ee18c7b12a47bce361bd0e12896924ef3476"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafSites.lean",
+      "bytes": 11575,
+      "sha256": "b477c7cfd7b37aace9f185898329f2fc4222d605d4f940669e96afd69aaf23a0"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafTopos.lean",
+      "bytes": 2612,
+      "sha256": "f74df80a4900c6684b80591f6b6efcbdd82496a90dd9661cc81dccaae1cf1f60"
+    },
+    {
+      "path": "MLEST/HUInfinity/Sheafification.lean",
+      "bytes": 2435,
+      "sha256": "475fc635a68f6ead3f0065b1c12492ce851ea507a4083f7ddf26fbb96a001985"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafificationAudit.lean",
+      "bytes": 3936,
+      "sha256": "5813a23a4684ba986c0cbc15492fd14b22283b3985be50f76cbd54ac9e3c9393"
+    },
+    {
+      "path": "MLEST/HUInfinity/SheafificationSpecification.lean",
+      "bytes": 9171,
+      "sha256": "75094f2f6893f96e93e1f109afbc48acd3e31863443b38d90f6b9888ef6e0745"
+    },
+    {
+      "path": "README_HU_SHEAFIFICATION.md",
+      "bytes": 2804,
+      "sha256": "661c0181faa2a18cefa1a683dbb3f72799f9a1f9f5884b251101ab2b78f4d142"
+    },
+    {
+      "path": "verification/axioms.log",
+      "bytes": 14087,
+      "sha256": "5bb615f2f75d2f11bf9c2d5ab2af051631e0dcfab184a899a920d621f2038a8a"
+    },
+    {
+      "path": "verification/build.log",
+      "bytes": 276983,
+      "sha256": "3d2912e8f7a19113471193f74e68caaaf6e6ebb5763eba3b35ecce28ac54cf1b"
+    },
+    {
+      "path": "verification/source_audit.json",
+      "bytes": 4224,
+      "sha256": "7c457bcab9c2c1c3430e99ab237bc105d53eedcefc556143a65fedd6718c9e94"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+MLEST.HUInfinity.Sheafification.PresheafOn {A : Type} (m : MLEST.Membership A)
+  (C : MLEST.CompositionArithmetic.CatFields A) (F : MLEST.HUInfinity.Sheafification.PresheafCode A) : Prop
+MLEST.HUInfinity.Sheafification.TopologyOn {A : Type} (m : MLEST.Membership A)
+  (C : MLEST.CompositionArithmetic.CatFields A) (J : A) : Prop
+MLEST.HUInfinity.Sheafification.Matching {A : Type} (m : MLEST.Membership A)
+  (C : MLEST.CompositionArithmetic.CatFields A) (F : MLEST.HUInfinity.Sheafification.PresheafCode A) (c s q : A) : Prop
+MLEST.HUInfinity.Sheafification.IsSheaf {A : Type} (m : MLEST.Membership A)
+  (C : MLEST.CompositionArithmetic.CatFields A) (J : A) (F : MLEST.HUInfinity.Sheafification.PresheafCode A) : Prop
+MLEST.HUInfinity.Sheafification.NaturalCode {A : Type} (m : MLEST.Membership A)
+  (C : MLEST.CompositionArithmetic.CatFields A) (F G : MLEST.HUInfinity.Sheafification.PresheafCode A) (n : A) : Prop
+MLEST.HUInfinity.Sheafification.CompositeCode {A : Type} (m : MLEST.Membership A) (n k t : A) : Prop
+MLEST.HUInfinity.Sheafification.SheafificationAt {A : Type} (m : MLEST.Membership A)
+  (C : MLEST.CompositionArithmetic.CatFields A) (J : A) (F S : MLEST.HUInfinity.Sheafification.PresheafCode A)
+  (eta : A) : Prop
+MLEST.HUInfinity.Sheafification.SheafificationAt.universal {A : Type} {m : MLEST.Membership A}
+  {C : MLEST.CompositionArithmetic.CatFields A} {J : A} {F S : MLEST.HUInfinity.Sheafification.PresheafCode A} {eta : A}
+  (self : MLEST.HUInfinity.Sheafification.SheafificationAt m C J F S eta)
+  (G : MLEST.HUInfinity.Sheafification.PresheafCode A) :
+  MLEST.HUInfinity.Sheafification.PresheafOn m C G →
+    MLEST.HUInfinity.Sheafification.IsSheaf m C J G →
+      ∀ (a : A),
+        MLEST.HUInfinity.Sheafification.NaturalCode m C F G a →
+          ∃! b,
+            MLEST.HUInfinity.Sheafification.NaturalCode m C S G b ∧
+              MLEST.HUInfinity.Sheafification.CompositeCode m eta b a
+MLEST.HUInfinity.Sheafification.HasSheafification {A : Type} (m : MLEST.Membership A) : Prop
+MLEST.HUInfinity.Sheafification.hu_has_sheafification {A : Type} {m : MLEST.Membership A}
+  (U : MLEST.Feferman.UnlimitedTheory m) : MLEST.HUInfinity.Sheafification.HasSheafification m
+MLEST.HUInfinity.Sheafification.HUSite {A : Type} (m : MLEST.Membership A) : Type
+MLEST.HUInfinity.Sheafification.HUPresheaf {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) : Type
+MLEST.HUInfinity.Sheafification.HUSheaf {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) : Type
+MLEST.HUInfinity.Sheafification.sheafificationFunctor {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) :
+  CategoryTheory.Functor (MLEST.HUInfinity.Sheafification.HUPresheaf S) (MLEST.HUInfinity.Sheafification.HUSheaf S)
+MLEST.HUInfinity.Sheafification.sheafificationAdjunction {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) :
+  MLEST.HUInfinity.Sheafification.sheafificationFunctor S ⊣ MLEST.HUInfinity.Sheafification.sheafInclusion S
+MLEST.HUInfinity.Sheafification.sheafification_preservesFiniteLimits {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) :
+  CategoryTheory.Limits.PreservesFiniteLimits (MLEST.HUInfinity.Sheafification.sheafificationFunctor S)
+MLEST.HUInfinity.Sheafification.huSheaf_hasFiniteLimits {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) :
+  CategoryTheory.Limits.HasFiniteLimits (MLEST.HUInfinity.Sheafification.HUSheaf S)
+MLEST.HUInfinity.Sheafification.huSheaf_cartesian {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) :
+  CategoryTheory.CartesianMonoidalCategory (MLEST.HUInfinity.Sheafification.HUSheaf S)
+MLEST.HUInfinity.Sheafification.huSheaf_monoidalClosed {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) :
+  CategoryTheory.MonoidalClosed (MLEST.HUInfinity.Sheafification.HUSheaf S)
+MLEST.HUInfinity.Sheafification.huSheafClassifier {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) :
+  CategoryTheory.Subobject.Classifier (MLEST.HUInfinity.Sheafification.HUSheaf S)
+MLEST.HUInfinity.Sheafification.huSheaf_hasSubobjectClassifier {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) :
+  CategoryTheory.HasSubobjectClassifier (MLEST.HUInfinity.Sheafification.HUSheaf S)
+MLEST.HUInfinity.Sheafification.hu_sheaf_topos {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) :
+  MLEST.HUInfinity.Sheafification.IsElementaryTopos (MLEST.HUInfinity.Sheafification.HUSheaf S)
+MLEST.HUInfinity.Sheafification.hu_sheafification_complete {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) : MLEST.HUInfinity.Sheafification.HUSheafificationComplete S
+def MLEST.HUInfinity.Sheafification.HasSheafification : {A : Type} → MLEST.Membership A → Prop :=
+fun {A} m =>
+  ∀ (C : MLEST.CompositionArithmetic.CatFields A),
+    MLEST.CompositionArithmetic.CatLaws m C →
+      MLEST.HUInfinity.HU m C.objects →
+        MLEST.HUInfinity.HU m C.arrows →
+          ∀ (J : A),
+            MLEST.HUInfinity.Sheafification.TopologyOn m C J →
+              ∀ (F : MLEST.HUInfinity.Sheafification.PresheafCode A),
+                MLEST.HUInfinity.Sheafification.PresheafOn m C F →
+                  ∃ S eta, MLEST.HUInfinity.Sheafification.SheafificationAt m C J F S eta
+structure MLEST.HUInfinity.Sheafification.SheafificationAt {A : Type} (m : MLEST.Membership A)
+  (C : MLEST.CompositionArithmetic.CatFields A) (J : A) (F S : MLEST.HUInfinity.Sheafification.PresheafCode A)
+  (eta : A) : Prop
+number of parameters: 7
+fields:
+  MLEST.HUInfinity.Sheafification.SheafificationAt.presheaf : MLEST.HUInfinity.Sheafification.PresheafOn m C S
+  MLEST.HUInfinity.Sheafification.SheafificationAt.sheaf : MLEST.HUInfinity.Sheafification.IsSheaf m C J S
+  MLEST.HUInfinity.Sheafification.SheafificationAt.unit : MLEST.HUInfinity.Sheafification.NaturalCode m C F S eta
+  MLEST.HUInfinity.Sheafification.SheafificationAt.universal : ∀ (G : MLEST.HUInfinity.Sheafification.PresheafCode A),
+      MLEST.HUInfinity.Sheafification.PresheafOn m C G →
+        MLEST.HUInfinity.Sheafification.IsSheaf m C J G →
+          ∀ (a : A),
+            MLEST.HUInfinity.Sheafification.NaturalCode m C F G a →
+              ∃! b,
+                MLEST.HUInfinity.Sheafification.NaturalCode m C S G b ∧
+                  MLEST.HUInfinity.Sheafification.CompositeCode m eta b a
+constructor:
+  MLEST.HUInfinity.Sheafification.SheafificationAt.mk {A : Type} {m : MLEST.Membership A}
+    {C : MLEST.CompositionArithmetic.CatFields A} {J : A} {F S : MLEST.HUInfinity.Sheafification.PresheafCode A}
+    {eta : A} (presheaf : MLEST.HUInfinity.Sheafification.PresheafOn m C S)
+    (sheaf : MLEST.HUInfinity.Sheafification.IsSheaf m C J S)
+    (unit : MLEST.HUInfinity.Sheafification.NaturalCode m C F S eta)
+    (universal :
+      ∀ (G : MLEST.HUInfinity.Sheafification.PresheafCode A),
+        MLEST.HUInfinity.Sheafification.PresheafOn m C G →
+          MLEST.HUInfinity.Sheafification.IsSheaf m C J G →
+            ∀ (a : A),
+              MLEST.HUInfinity.Sheafification.NaturalCode m C F G a →
+                ∃! b,
+                  MLEST.HUInfinity.Sheafification.NaturalCode m C S G b ∧
+                    MLEST.HUInfinity.Sheafification.CompositeCode m eta b a) :
+    MLEST.HUInfinity.Sheafification.SheafificationAt m C J F S eta
+structure MLEST.HUInfinity.Sheafification.HUSite {A : Type} (m : MLEST.Membership A) : Type
+number of parameters: 2
+fields:
+  MLEST.HUInfinity.Sheafification.HUSite.theory : MLEST.Feferman.UnlimitedTheory m
+  MLEST.HUInfinity.Sheafification.HUSite.cat : MLEST.CompositionArithmetic.CatFields A
+  MLEST.HUInfinity.Sheafification.HUSite.laws : MLEST.CompositionArithmetic.CatLaws m self.cat
+  MLEST.HUInfinity.Sheafification.HUSite.objects_hu : MLEST.HUInfinity.HU m self.cat.objects
+  MLEST.HUInfinity.Sheafification.HUSite.arrows_hu : MLEST.HUInfinity.HU m self.cat.arrows
+  MLEST.HUInfinity.Sheafification.HUSite.topology : A
+  MLEST.HUInfinity.Sheafification.HUSite.topology_laws : MLEST.HUInfinity.Sheafification.TopologyOn m self.cat
+      self.topology
+constructor:
+  MLEST.HUInfinity.Sheafification.HUSite.mk {A : Type} {m : MLEST.Membership A}
+    (theory : MLEST.Feferman.UnlimitedTheory m) (cat : MLEST.CompositionArithmetic.CatFields A)
+    (laws : MLEST.CompositionArithmetic.CatLaws m cat) (objects_hu : MLEST.HUInfinity.HU m cat.objects)
+    (arrows_hu : MLEST.HUInfinity.HU m cat.arrows) (topology : A)
+    (topology_laws : MLEST.HUInfinity.Sheafification.TopologyOn m cat topology) :
+    MLEST.HUInfinity.Sheafification.HUSite m
+class MLEST.HUInfinity.Sheafification.IsElementaryTopos.{u, v} (C : Type u) [CategoryTheory.Category.{v, u} C]
+  [CategoryTheory.CartesianMonoidalCategory C] : Prop
+number of parameters: 3
+fields:
+  MLEST.HUInfinity.Sheafification.IsElementaryTopos.finiteLimits : CategoryTheory.Limits.HasFiniteLimits C
+  MLEST.HUInfinity.Sheafification.IsElementaryTopos.closed : Nonempty (CategoryTheory.MonoidalClosed C)
+  MLEST.HUInfinity.Sheafification.IsElementaryTopos.classifier : CategoryTheory.HasSubobjectClassifier C
+constructor:
+  MLEST.HUInfinity.Sheafification.IsElementaryTopos.mk.{u, v} {C : Type u} [CategoryTheory.Category.{v, u} C]
+    [CategoryTheory.CartesianMonoidalCategory C] (finiteLimits : CategoryTheory.Limits.HasFiniteLimits C)
+    (closed : Nonempty (CategoryTheory.MonoidalClosed C)) (classifier : CategoryTheory.HasSubobjectClassifier C) :
+    MLEST.HUInfinity.Sheafification.IsElementaryTopos C
+structure MLEST.HUInfinity.Sheafification.HUSheafificationComplete {A : Type} {m : MLEST.Membership A}
+  (S : MLEST.HUInfinity.Sheafification.HUSite m) : Prop
+number of parameters: 3
+fields:
+  MLEST.HUInfinity.Sheafification.HUSheafificationComplete.topos : MLEST.HUInfinity.Sheafification.IsElementaryTopos
+      (MLEST.HUInfinity.Sheafification.HUSheaf S)
+  MLEST.HUInfinity.Sheafification.HUSheafificationComplete.adjunction : Nonempty
+      (MLEST.HUInfinity.Sheafification.sheafificationFunctor S ⊣ MLEST.HUInfinity.Sheafification.sheafInclusion S)
+  MLEST.HUInfinity.Sheafification.HUSheafificationComplete.leftExact : CategoryTheory.Limits.PreservesFiniteLimits
+      (MLEST.HUInfinity.Sheafification.sheafificationFunctor S)
+constructor:
+  MLEST.HUInfinity.Sheafification.HUSheafificationComplete.mk {A : Type} {m : MLEST.Membership A}
+    {S : MLEST.HUInfinity.Sheafification.HUSite m}
+    (topos : MLEST.HUInfinity.Sheafification.IsElementaryTopos (MLEST.HUInfinity.Sheafification.HUSheaf S))
+    (adjunction :
+      Nonempty
+        (MLEST.HUInfinity.Sheafification.sheafificationFunctor S ⊣ MLEST.HUInfinity.Sheafification.sheafInclusion S))
+    (leftExact :
+      CategoryTheory.Limits.PreservesFiniteLimits (MLEST.HUInfinity.Sheafification.sheafificationFunctor S)) :
+    MLEST.HUInfinity.Sheafification.HUSheafificationComplete S
+'MLEST.HUInfinity.SheafQuotients.hu_effective_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.hu_plus_presheaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.plus_isSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.plus_isSheaf_of_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.hu_double_plus_sheaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.plus_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.hu_has_sheafification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.sheafificationAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.huPresheaf_hasFiniteLimits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.huSheaf_hasFiniteLimits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.plus_terminal_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.plus_product_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.plus_equalizer_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.huPlus_preservesFiniteLimits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.Sheafification.huDoublePlusReflectionIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.sheafification_preservesFiniteLimits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLEST.HUInfinity.Sheafification.huExponentialAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.huPresheaf_monoidalClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.huSheaf_monoidalClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.omegaSheaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.characteristic_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.characteristic_isPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.characteristic_unique_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.huSheafClassifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.hu_sheaf_topos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLEST.HUInfinity.Sheafification.hu_sheafification_complete' depends on axioms: [propext, Classical.choice, Quot.sound]

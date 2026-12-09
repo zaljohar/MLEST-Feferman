@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-09",
+  "original_regular_files_checked": 964,
+  "modified_original_files": [],
+  "deleted_original_files": [],
+  "additive_lean_modules": 37,
+  "lean_source_lines": 7099,
+  "forbidden_tokens_scanned": "\\b(?:axiom|sorry|admit|unsafe|native_decide|trust_me|implemented_by|extern)\\b",
+  "forbidden_token_hits": [],
+  "audited_declarations": 26,
+  "axiom_dependencies": {
+    "MLEST.HUInfinity.SheafQuotients.hu_effective_quotient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.hu_plus_presheaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.plus_isSeparated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.plus_isSheaf_of_separated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.hu_double_plus_sheaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.plus_universal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.hu_has_sheafification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.sheafificationAdjunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.huPresheaf_hasFiniteLimits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.huSheaf_hasFiniteLimits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.plus_terminal_fiber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.plus_product_fiber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.plus_equalizer_fiber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.huPlus_preservesFiniteLimits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.huDoublePlusReflectionIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.sheafification_preservesFiniteLimits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.huExponentialAdjunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.huPresheaf_monoidalClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.huSheaf_monoidalClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.omegaSheaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.characteristic_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.characteristic_isPullback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.characteristic_unique_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.huSheafClassifier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.hu_sheaf_topos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MLEST.HUInfinity.Sheafification.hu_sheafification_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "endpoint_build": {
+    "command": "lake build MLEST.HUInfinity.SheafTopos",
+    "exit_code": 0,
+    "reported_jobs": 3129
+  },
+  "axiom_audit": {
+    "command": "lake env lean MLEST/HUInfinity/SheafificationAudit.lean",
+    "exit_code": 0
+  },
+  "scope": "External category of represented internal HU sheaves; actual NaturalCode morphisms; no new theory premise beyond HUSite."
+}
