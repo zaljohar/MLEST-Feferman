@@ -1,0 +1,82 @@
+name: HU sheafification kernel verification
+
+on:
+  push:
+    branches: [HU]
+  pull_request:
+    branches: [HU]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    env:
+      EVIDENCE_DIR: ${{ runner.temp }}/hu-sheafification-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          mkdir -p "$EVIDENCE_DIR"
+          toolchain=$(cat lean-toolchain)
+          [[ $toolchain =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version=${BASH_REMATCH[1]}
+          archive="lean-${version}-linux.tar.zst"
+          curl -fL --retry 3 "https://github.com/leanprover/lean4/releases/download/v${version}/${archive}" -o "$RUNNER_TEMP/$archive"
+          tar --zstd -xf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/$archive"
+          echo "$RUNNER_TEMP/lean-${version}-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the pinned mathlib cache
+        shell: bash
+        run: |
+          lean --version | tee "$EVIDENCE_DIR/lean-version.log"
+          lake exe cache get 2>&1 | tee "$EVIDENCE_DIR/mathlib-cache.log"
+
+      - name: Build the sheafification endpoint
+        shell: bash
+        run: lake build MLEST.HUInfinity.SheafTopos 2>&1 | tee "$EVIDENCE_DIR/build.log"
+
+      - name: Run the trust-zero axiom audit
+        shell: bash
+        run: |
+          audit=MLEST/HUInfinity/SheafificationAudit.lean
+          lake env lean --trust=0 "$audit" 2>&1 | tee "$EVIDENCE_DIR/axioms.log"
+          python3 - "$audit" "$EVIDENCE_DIR/axioms.log" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          source, log = (Path(path).read_text() for path in sys.argv[1:])
+          expected = re.findall(r"^#print axioms (\S+)$", source, re.MULTILINE)
+          reports = re.findall(
+              r"^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",
+              log,
+              re.MULTILINE,
+          )
+          if not expected or [name for name, _ in reports] != expected:
+              sys.exit("Axiom audit output does not match the audit declarations.")
+
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name, axioms in reports:
+              unexpected = {axiom.strip() for axiom in axioms.split(",") if axiom.strip()} - allowed
+              if unexpected:
+                  sys.exit(f"{name} has unexpected axioms: {', '.join(sorted(unexpected))}")
+          print(f"Verified axiom dependencies for {len(reports)} declarations.")
+          PY
+
+      - name: Upload verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hu-sheafification-verification
+          path: ${{ env.EVIDENCE_DIR }}/
+          if-no-files-found: warn
+          retention-days: 14
