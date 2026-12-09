@@ -1,0 +1,67 @@
+name: HU measurable proof
+
+on:
+  push:
+    branches: [measurable]
+  pull_request:
+    branches: [measurable]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean release and Bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap zstd
+          toolchain=$(cat lean-toolchain)
+          if [[ ! $toolchain =~ ^leanprover/lean4:(v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?)$ ]]; then
+            echo "Expected a pinned Lean 4 release in lean-toolchain" >&2
+            exit 1
+          fi
+          release=${BASH_REMATCH[1]}
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" \
+            "https://github.com/leanprover/lean4/releases/download/$release/lean-${release#v}-linux.tar.zst"
+          mkdir -p "$RUNNER_TEMP/hu-lean"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP/hu-lean" --strip-components=1
+          echo "$RUNNER_TEMP/hu-lean/bin" >> "$GITHUB_PATH"
+
+      - name: Run the trust-zero build and sandboxed Comparator
+        run: |
+          mkdir -p "$RUNNER_TEMP/hu-evidence"
+          {
+            lean --version
+            bwrap --unshare-all --die-with-parent --ro-bind / / --dev /dev --proc /proc -- /bin/true
+            bash verify-hu-measurable-comparator.sh
+          } 2>&1 | tee "$RUNNER_TEMP/hu-evidence/comparator.log"
+
+      - name: Run the measurable endpoint audit
+        run: |
+          export HU_MEASURABLE_CHECK_DIR="$RUNNER_TEMP/hu-measurable-semantic"
+          {
+            bash verify-hu-measurable.sh
+            lake env bash -euc '
+              export LEAN_PATH="$HU_MEASURABLE_CHECK_DIR:${LEAN_PATH:-}"
+              lean --trust=0 verification-measurable/AuditHUMeasurable.lean
+            '
+          } 2>&1 | tee "$RUNNER_TEMP/hu-evidence/semantic-audit.log"
+
+      - name: Upload verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hu-measurable-verification
+          path: ${{ runner.temp }}/hu-evidence/
