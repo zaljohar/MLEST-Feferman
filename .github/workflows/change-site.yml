@@ -1,0 +1,51 @@
+name: Stage 16 change of site
+
+on:
+  push:
+    branches: [change-site]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean release and Bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap zstd
+          toolchain=$(cat lean-toolchain)
+          [[ $toolchain =~ ^leanprover/lean4:(v[0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          release=${BASH_REMATCH[1]}
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/lean.tar.zst" \
+            "https://github.com/leanprover/lean4/releases/download/$release/lean-${release#v}-linux.tar.zst"
+          mkdir -p "$RUNNER_TEMP/stage16-lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/stage16-lean" --strip-components=1
+          echo "$RUNNER_TEMP/stage16-lean/bin" >> "$GITHUB_PATH"
+
+      - name: Check the kernel and seven semantic audit groups
+        run: |
+          mkdir -p "$RUNNER_TEMP/stage16-evidence"
+          bash scripts/run_stage16.sh 2>&1 | tee "$RUNNER_TEMP/stage16-evidence/kernel-and-semantics.log"
+
+      - name: Replay all five locks
+        run: |
+          bwrap --unshare-all --die-with-parent --ro-bind / / --dev /dev --proc /proc -- /bin/true
+          bash scripts/check-stage16-locks.sh 2>&1 | tee "$RUNNER_TEMP/stage16-evidence/five-locks.log"
+
+      - name: Upload verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage16-verification
+          path: ${{ runner.temp }}/stage16-evidence/
