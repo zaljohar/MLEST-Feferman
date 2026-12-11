@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Stage16Reference",
+  "solution_module": "MLEST.HUInfinity.ChangeOfSiteSheafEquivalence",
+  "theorem_names": [
+    "MLEST.HUInfinity.ChangeOfSite.represented_sheaf_condition_iff"
+  ],
+  "definition_names": ["MLEST.HUInfinity.ChangeOfSite.representedSheafSliceEquivalenceAt"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
