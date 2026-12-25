@@ -37,9 +37,9 @@ For the exact $\mathrm{Cat}_2$ construction, the checked theorem \texttt{interna
   z\in_2\Gamma
   \quad\Longleftrightarrow\quad
   \exists f,g,h\;\bigl(z=[f,g,h]\ \wedge\ 
-  \operatorname{Comp}_2(f,g,h)\bigr).
+  \mathrm{Comp}_2(f,g,h)\bigr).
   $$
-  Here $[f,g,h]$ is a first triple. The predicate $\operatorname{Comp}_2$ says that $f,g$ are composable valid second-level functor codes and that the exact graphs of $h$ give their composite $g\circ f$. Exactness excludes every other label from the table.
+  Here $[f,g,h]$ is a first triple. The predicate $\mathrm{Comp}_2$ says that $f,g$ are composable valid second-level functor codes and that the exact graphs of $h$ give their composite $g\circ f$. Exactness excludes every other label from the table.
 
 The exact table makes the collections of category and functor codes accessible through fixed-container tests. Every category appears as the source of its identity functor and every functor appears in a composable triple with an identity. Fixed-container comprehension collects these codes and represents the structure graphs. The record for the resulting category is itself one of the category codes it collects. This explains the use of the extra axioms in the construction. UC serves a distinct role later. At level two it makes collections of HU elements uniform and underlies the hereditary collection argument. The common-model theorem supplies the expanded axioms and represented selectors together with HU recursion on the same carrier.
 
@@ -55,7 +55,7 @@ The following results are established in the strengthened membership theory over
 
 **Yoneda.** For a represented category $C$, an object $c$, and a presheaf $P$ with represented finite-grade data, evaluation at $1_c$ gives
 $$
-\operatorname{Nat}_{\mathrm{rep}}\bigl(C(-,c),P\bigr)\cong P(c).
+\mathrm{Nat}_{\mathrm{rep}}\bigl(C(-,c),P\bigr)\cong P(c).
 $$
 Its inverse sends an element $p$ to the rule $u:a\to c\mapsto P(u)(p)$. Naturality at $u$ proves that evaluating and reconstructing recover the original transformation. The same equation gives naturality in the object and presheaf arguments. The representable has operational-grade-three graphs. An action graph at grade $k$ gives a representing graph for the transformation at $k+1$. The readout itself is the original element of the fiber.
 
@@ -207,7 +207,7 @@ Let $C,D$ have HU fields. The functor and transformation objects of the HU funct
 
 There is a represented evaluation functor
 $$
-\operatorname{ev}:K\times C\longrightarrow D.
+\mathrm{ev}:K\times C\longrightarrow D.
 $$
 On objects it sends $(F,c)$ to $F(c)$. On an arrow $(\alpha:F\Rightarrow G,u:c\to c')$ it sends the pair to $G(u)\alpha_c=\alpha_{c'}F(u)$. These are compositions in $D$. The defining predicates decode a varying functor record or cylinder record and then read its graph fields at **first membership**. This is valid since all those fields are HU. Every second-membership test in the expression uses a fixed container, such as the object or arrow container of the product or a field of $D$. Hence the evaluation graphs are representable at grade two. For composable $(\alpha,u),(\beta,v)$, the naturality of $\beta$ moves its component past $G(u)$ and gives
 $$
@@ -221,8 +221,8 @@ Now let $X$ be **any** object of $\mathrm{Cat}_2$ and let $P:X\times C\to D$ be 
 
 Evaluation of the transpose recovers $P$. For $(h,u)$ this is the factorization of $(h,u)$ through $(h,1_c)$ and $(1_{x'},u)$. Conversely evaluation at $(x,c)$ and $(1_x,u)$ determines each functor slice, and evaluation at $(h,1_c)$ determines every transformation component. Thus the transpose is unique. Precomposition by a represented $X'\to X$ commutes with taking these slices. Precomposition in $C$ and postcomposition in $D$ act by composition on functors and by restriction or application on components, respectively. The same evaluation formulas verify these identities on every input. In particular
 $$
-\operatorname{Hom}_{\mathrm{Cat}_2}(X,K)
-   \cong \operatorname{Hom}_{\mathrm{Cat}_2}(X\times C,D)
+\mathrm{Hom}_{\mathrm{Cat}_2}(X,K)
+   \cong \mathrm{Hom}_{\mathrm{Cat}_2}(X\times C,D)
 $$
 naturally in the ambient parameter $X$. This proves that the inclusion preserves the exponential of the two HU inputs in the ordinary categorical sense. It is stronger than agreement merely on represented functors between the given records.
 
@@ -248,19 +248,19 @@ as another object of $\mathrm{Cat}_2$. The construction can then be repeated at 
 
 ## The analogy and its size obstruction
 
-Here *set–category coherence* means that corresponding ways of forming new objects on the set and category sides can be carried out in compatible size and representation regimes. Adam Lewicki's observation concerns a specific pair of operations. On the set side form the powerset $\mathcal P(X)$. On the category side form the category $\operatorname{Psh}(C)=[C^{\mathrm{op}},\mathrm{Set}]$ of set-valued presheaves and natural transformations. A subset chooses a truth value at each element. A presheaf assigns a set to each object and compatible restriction maps to the arrows. Power formation gives a set of subsets, and presheaf formation gives a category of diagrams. The interaction has a literal special case, in addition to this analogy.
+Here *set–category coherence* means that corresponding ways of forming new objects on the set and category sides can be carried out in compatible size and representation regimes. Adam Lewicki's observation concerns a specific pair of operations. On the set side form the powerset $\mathcal P(X)$. On the category side form the category $\mathrm{Psh}(C)=[C^{\mathrm{op}},\mathrm{Set}]$ of set-valued presheaves and natural transformations. A subset chooses a truth value at each element. A presheaf assigns a set to each object and compatible restriction maps to the arrows. Power formation gives a set of subsets, and presheaf formation gives a category of diagrams. The interaction has a literal special case, in addition to this analogy.
 
 Regard $X$ as a discrete category. The terminal presheaf assigns a singleton at each $x$. A subobject of it assigns either the empty set or a singleton at each $x$, up to the unique isomorphism over the terminal presheaf. There are no nonidentity restrictions to impose. Thus the subobjects of the terminal presheaf, ordered by inclusion, form exactly the powerset order of $X$. Moreover the representable at $x$ takes a singleton value at $x$ and an empty value everywhere else. Its subobject corresponds to $\{x\}$. In this sense the singleton assignment on sets is the discrete instance of the Yoneda construction. The full presheaf category goes further by allowing arbitrary set values and, for a nondiscrete $C$, nontrivial restriction maps.
 
 The closure question is whether both operations can be repeated in a common setting. In ordinary ZFC the power set axiom keeps $\mathcal P(X)$ a set for every set $X$. In contrast, take the terminal category $\mathbf 1$, which has just one object and one arrow. A presheaf on $\mathbf 1$ is a set, and a map between such presheaves is a function. Hence
 $$
-\operatorname{Psh}(\mathbf 1)\simeq\mathrm{Set}.
+\mathrm{Psh}(\mathbf 1)\simeq\mathrm{Set}.
 $$
 Under the convention that a small category has sets of objects and arrows, the output has already left the small categories. In fact there is no set of representatives for its isomorphism classes, since those classes range over all cardinalities. This is where the powerset and presheaf analogies cease to give parallel closure statements under the usual size convention. Yoneda itself still holds, and small functor categories $[C,D]$ with both $C$ and $D$ small are still small. The size change occurs here because the presheaf construction uses the category of all sets as its target.
 
 ## What a mitigation must provide
 
-One conventional remedy fixes a Grothendieck universe $\mathcal U$, uses $\mathcal U$-small sets as values, and treats the resulting presheaf category in a larger universe. This makes the size accounting precise and preserves the ordinary categorical universal properties. At the fixed $\mathcal U$ cutoff the example still gives $\operatorname{Psh}_{\mathcal U}(\mathbf 1)\simeq\mathrm{Set}_{\mathcal U}$, a category larger than the $\mathcal U$-small categories. A different remedy is to restrict the class of allowed values or diagrams. That can give closure for the restricted construction, with a corresponding restriction on the presheaves considered.
+One conventional remedy fixes a Grothendieck universe $\mathcal U$, uses $\mathcal U$-small sets as values, and treats the resulting presheaf category in a larger universe. This makes the size accounting precise and preserves the ordinary categorical universal properties. At the fixed $\mathcal U$ cutoff the example still gives $\mathrm{Psh}_{\mathcal U}(\mathbf 1)\simeq\mathrm{Set}_{\mathcal U}$, a category larger than the $\mathcal U$-small categories. A different remedy is to restrict the class of allowed values or diagrams. That can give closure for the restricted construction, with a corresponding restriction on the presheaves considered.
 
 The two approaches compared here instead seek a represented category of sets in a setting where the relevant represented category constructions can be carried out internally. Two tests then need to be distinguished.
 
@@ -273,7 +273,7 @@ The first is a test about objects representing collections. The second is a test
 
 Forster, Lewicki and Vidrine's Stratified Pseudo-Elephant works with NF sets, including the universal set. Stratification governs which formulas give sets. The full NF category of sets admits an internal presentation in their analysis, with a distinction between internal presentations and their externalizations. This provides the setting for the coherence observation about powers and represented presheaves. In the stratified setting a type shift can remain an operation on represented sets. The singleton functor $T$ gives categorical form to that shift, by taking a set to its singleton copy and acting on functions between those copies.
 
-This matters to the second test. Their relative evaluation has the form $T(A)\times(A\Rightarrow B)\to T(B)$. It sends a singleton input and a function to the singleton of its value. Proposition 12 gives the natural correspondence $\operatorname{Hom}(T(A)\times X,T(B))\cong\operatorname{Hom}(X,A\Rightarrow B)$. Both the shifted input and the shifted output are part of the property. The stratified Yoneda theorem for internal categories has the analogous feature. In the covariant convention of their theorem, a transformation out of the represented hom functor is identified with an element in $T(P(c))$. On strongly Cantorian sets the singleton assignment is itself represented by an isomorphism with the singleton copy. The shift can then be absorbed on that part, which supports an ordinary topos. The paper also studies small maps using strongly Cantorian fibers. Its account shows how closure and type-shifted universal properties can coexist without identifying them with ordinary cartesian closure of the full NF set category [6].
+This matters to the second test. Their relative evaluation has the form $T(A)\times(A\Rightarrow B)\to T(B)$. It sends a singleton input and a function to the singleton of its value. Proposition 12 gives the natural correspondence $\mathrm{Hom}(T(A)\times X,T(B))\cong\mathrm{Hom}(X,A\Rightarrow B)$. Both the shifted input and the shifted output are part of the property. The stratified Yoneda theorem for internal categories has the analogous feature. In the covariant convention of their theorem, a transformation out of the represented hom functor is identified with an element in $T(P(c))$. On strongly Cantorian sets the singleton assignment is itself represented by an isomorphism with the singleton copy. The shift can then be absorbed on that part, which supports an ordinary topos. The paper also studies small maps using strongly Cantorian fibers. Its account shows how closure and type-shifted universal properties can coexist without identifying them with ordinary cartesian closure of the full NF set category [6].
 
 ## The membership-level mitigation in MLEST
 
